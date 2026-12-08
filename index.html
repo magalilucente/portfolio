@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magalí Lucente — Junior Designer</title>
+<meta name="claude:search" content="A designer portfolio site styled like an early-2000s flip phone and desktop windows. The home screen shows scrolling columns of project images and a phone menu with Events, Brands, Posters and Illustrations; Events shows three ticket cards that open each fair, and Feria Aesthetic is a page-turning magazine of flyers. Bold red banners, teal and pink Y2K look. Also called a graphic design and illustration portfolio.">
+<meta name="description" content="Portfolio of Magalí Lucente, Junior Graphic Designer and Senior Illustrator.">
+<style>
+@font-face{font-family:"Alte Haas Grotesk";src:url("assets/fonts/AlteHaasGrotesk-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Alte Haas Grotesk";src:url("assets/fonts/AlteHaasGrotesk-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+
+:root{
+  --ink:#0d3b66; --paper:#f7ebe8; --red:#d64933; --teal:#3b8ea5;
+  --ease:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#cdeefa;
+  font-family:"Alte Haas Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;-webkit-user-drag:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ───── Páginas: una por nivel de la jerarquía ───── */
+.page{position:fixed;inset:0;overflow:hidden;opacity:0;visibility:hidden;
+  transition:opacity .45s ease,visibility 0s linear .45s}
+.page.active{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.bg{position:absolute;inset:0;isolation:isolate;overflow:hidden}
+.bg>*{position:absolute;inset:0}
+.bg .img{background-size:cover;background-position:center}
+.bg .hue{background:var(--teal);mix-blend-mode:hue}
+
+/* El "stage" es el lienzo de Figma (1440 × alto del frame), escalado para entrar en la ventana.
+   Se usa zoom (no transform) para que los mix-blend-mode se mezclen con el fondo. */
+.stage{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0}
+.abs{position:absolute}
+.skew{transform:rotate(1.83deg) skewX(.42deg)}
+
+/* Barra roja del título (multiply) */
+.bar-wrap{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bar-wrap .bar{background:var(--red);transform:rotate(1.83deg) skewX(.42deg)}
+.bar-wrap.mult{mix-blend-mode:multiply}
+.bar-blur{position:absolute;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+
+.title-box{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.title-box>*{flex:none}
+
+/* ───── HOME / HERO ───── */
+#p-home .bg .grad{background:linear-gradient(180deg,#f7ebe8 20.19%,#d2f5fd 100%)}
+.col{position:absolute;top:0;width:211.32px;height:0}
+.win{position:absolute;left:0;top:0;width:211.32px;height:274px;will-change:transform;pointer-events:none}
+.win .chrome{position:absolute;left:-3.31px;top:0;width:218.4px;height:277.1px;max-width:none}
+.win .slot{position:absolute;left:3.86px;top:35.46px;width:203.6px;height:207.68px;overflow:hidden}
+.win .slot::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 2px 4px rgba(13,59,102,.28),inset 0 -1px 2px rgba(255,255,255,.5)}
+.win .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.win .slot img.on{opacity:1}
+
+.hero-title{color:var(--paper);text-align:center;line-height:1;letter-spacing:-.06em;margin:0;font-weight:400;
+  width:749.563px;height:199.516px}
+.hero-title b{display:block;font-weight:700;font-size:113.645px;letter-spacing:-.06em}
+.hero-title span{display:block;font-size:65.701px;letter-spacing:-.06em}
+
+.phone{position:absolute;left:930px;top:41px;width:469px;height:984px;max-width:none;pointer-events:none}
+.menu{position:absolute;left:1039.99px;top:170.37px;width:307.66px;height:500.95px;color:var(--ink);transform:rotate(1.83deg)}
+.menu h2{position:absolute;left:0;top:0;margin:0;letter-spacing:-.06em;line-height:1;font-weight:700}
+.menu h2 .l1{display:block;font-size:67.477px;letter-spacing:-.06em}
+.menu h2 .l2{display:block;font-size:45.28px;letter-spacing:-.06em}
+.menu p.intro{position:absolute;left:0;top:137.3px;margin:0;width:307.66px;font-size:23.972px;letter-spacing:-1.4383px;line-height:1;white-space:pre-wrap}
+.menu .links{position:absolute;left:0;top:277.4px;width:340px}
+.menu .links a{position:absolute;left:0;display:block;height:57.5px;width:340px;
+  font-size:48.832px;font-weight:700;letter-spacing:-2.9299px;line-height:1;color:var(--ink);
+  transition:color .35s ease;cursor:pointer;outline:none}
+.menu .links a span{display:inline-block}
+.menu .links a.hot{color:var(--paper)}
+.sel-wrap{position:absolute;left:1023.45px;top:446.99px;width:465.9px;height:59.23px;pointer-events:none;
+  mix-blend-mode:multiply;opacity:0;transition:opacity .3s ease,transform .5s var(--ease)}
+.sel-wrap.on{opacity:1}
+.sel-wrap.snap{transition:opacity .3s ease}
+.sel-wrap .sel{position:absolute;left:.43px;top:7.4px;width:465.048px;height:44.394px;background:var(--red);
+  border-radius:9.766px;transform:rotate(1.83deg) skewX(.42deg)}
+
+/* ───── EVENTS ───── */
+#p-events .bg .grad{background:linear-gradient(180deg,#ffeae5,#98e8ff)}
+.pop{position:absolute;left:-3000px;width:7440px;top:352px;height:3000px;background:var(--teal);mix-blend-mode:multiply;pointer-events:none}
+.ticket{position:absolute;top:64px;width:432.716px;height:915px;display:block;outline:none;
+  transition:transform .45s var(--ease),filter .45s ease;filter:drop-shadow(0 6px 10px rgba(5,40,60,.28))}
+.ticket:hover,.ticket:focus-visible{transform:translateY(-14px) rotate(-.6deg);filter:drop-shadow(0 22px 22px rgba(5,40,60,.38))}
+.ticket>*{position:absolute}
+.ticket .tbg{left:0;top:0;width:432.716px;height:915px;max-width:none}
+.ticket .glow{left:3px;top:560px;width:427px;height:250px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55) 38%,rgba(255,255,255,.5) 62%,rgba(255,255,255,0))}
+.ticket .photo{width:406.528px;height:544.947px;border-radius:16.211px;overflow:hidden}
+.ticket .photo img{position:absolute;max-width:none}
+.ticket .photo::after,.ticket .stub::after,.ticket .code::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset -5px -8px 0 0 rgba(58,171,204,.14),inset 8px 5px 1.7px 0 rgba(247,235,232,.51)}
+.ticket .stub{width:394.058px;height:173.336px;border-radius:14.964px;background:#fff}
+.ticket .code{mix-blend-mode:multiply;overflow:hidden}
+.ticket .code img{width:100%;height:100%;max-width:none}
+.ticket .name,.ticket .date{white-space:nowrap;font-weight:700;line-height:normal;margin:0}
+.ticket .dash{width:340.436px;height:3px;
+  background:repeating-linear-gradient(90deg,var(--dc,#f7ebe8) 0 22px,transparent 22px 36px)}
+.t-a{left:41px}.t-k{left:503.966px}.t-u{left:965.965px}
+.back{position:absolute;display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:700;letter-spacing:-.6px;
+  color:var(--paper);padding:8px 16px 8px 12px;border-radius:999px;line-height:1;
+  transition:background .3s ease,color .3s ease,transform .3s ease}
+.back:hover,.back:focus-visible{background:var(--paper);color:var(--red);transform:translateX(-3px);outline:none}
+.back svg{width:20px;height:20px}
+
+/* ───── FERIA AESTHETIC ───── */
+#p-aesthetic .bg .grad{background:linear-gradient(180deg,#fff,#999)}
+#p-aesthetic .bg .soft{background:var(--teal);mix-blend-mode:soft-light}
+.rev{position:absolute;left:0;top:0;width:1440px;height:1024px}
+.slot-pg{position:absolute;width:606.11px;height:735.57px;perspective:1900px;
+  filter:drop-shadow(0 10px 12px rgba(0,30,50,.32))}
+.slot-pg img,.slot-pg .blank{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.slot-pg.l{left:94.4px;top:216.8px;transform:rotate(1.09deg)}
+.slot-pg.l img,.slot-pg.l .blank{border-radius:10.817px 10.817px 10.817px 36.779px}
+.slot-pg.r{left:693.4px;top:231.4px;transform:rotate(1.83deg)}
+.slot-pg.r img,.slot-pg.r .blank{border-radius:10.817px 10.817px 29.207px 10.817px}
+.slot-pg .blank{background:linear-gradient(268.8deg,#fff 92.3%,#d5d5d5 97.3%)}
+.slot-pg.l .leaf{transform-origin:100% 50%}
+.slot-pg.r .leaf{transform-origin:0 50%}
+.slot-pg .leaf,.slot-pg .under{backface-visibility:hidden}
+.curl{position:absolute;width:74px;height:74px;z-index:3;transition:width .35s var(--ease),height .35s var(--ease);outline:none;
+  filter:drop-shadow(0 0 3px rgba(0,0,0,.35))}
+.curl::before{content:"";position:absolute;inset:0}
+.curl.prev{left:107.5px;top:880px}
+.curl.prev::before{background:linear-gradient(45deg,#fff 40%,#cfd6da);clip-path:polygon(0 0,100% 100%,0 100%);border-bottom-left-radius:36px}
+.curl.next{left:1250px;top:900px}
+.curl.next::before{background:linear-gradient(-45deg,#fff 40%,#cfd6da);clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:28px}
+.curl.prev{transform:rotate(1.09deg);transform-origin:0 100%}
+.curl.next{transform:rotate(1.83deg);transform-origin:100% 100%}
+.curl:hover,.curl:focus-visible{width:96px;height:96px}
+.curl[disabled]{pointer-events:none;cursor:default}
+.light{position:absolute;mix-blend-mode:plus-lighter;opacity:.36;pointer-events:none;
+  background:radial-gradient(ellipse closest-side at 50% 50%,#fff,rgba(255,255,255,0));transform:rotate(26.83deg)}
+.about{margin:0;font-size:24px;line-height:1;letter-spacing:-1.68px;color:var(--paper);width:651.691px;height:127.32px}
+.pg-count{position:absolute;left:0;width:1440px;top:996px;text-align:center;color:var(--paper);font-size:18px;font-weight:700;letter-spacing:.5px;
+  text-shadow:0 1px 4px rgba(0,40,60,.55);pointer-events:none}
+
+
+/* ── Ticket: troquel ── */
+.ticket.tearing{pointer-events:none}
+.ticket.tearing>:not(.tw){visibility:hidden}
+.ticket .tw{position:absolute;inset:0;filter:drop-shadow(0 6px 8px rgba(5,40,60,.25));will-change:transform}
+.ticket .tp{position:absolute;inset:0}
+.ticket .tp>*{position:absolute}
+
+/* ── Feria Aesthetic: hoja flexible ── */
+.slot-pg .flip,.slot-pg .flip div{pointer-events:none}
+.slot-pg .flip div{background-repeat:no-repeat}
+
+/* ── Flechas de volver (Figma) ── */
+.ret{position:absolute;display:block;width:72px;height:52px;outline:none;transition:transform .3s var(--ease),filter .3s ease}
+.ret img{width:72px;height:52px;max-width:none}
+.ret:hover,.ret:focus-visible{transform:translateX(-5px);filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+
+/* ── KPOP Station ── */
+#p-kpop .bg{background:#f6f6f6}
+#p-kpop .bg .nb{background:url(assets/ui/kpop-notebook.png) left top/auto 100% no-repeat,#f6f6f6}
+#p-kpop .bg .cb{background:linear-gradient(180deg,rgba(26,108,148,0),rgba(26,108,148,.5));mix-blend-mode:color-burn}
+#p-kpop .bg .soft{background:#3b8ea5;mix-blend-mode:soft-light}
+.keys{position:absolute;left:0;top:0;width:1440px;height:1024px}
+.key{position:absolute;left:0;top:0;width:488px;height:1024px;will-change:transform;touch-action:pan-y}
+.key .sw1,.key .sw2{position:absolute;left:0;top:0;width:488px;height:1024px;pointer-events:none}
+.key .sw1{transform-origin:254px -60px}
+.key .sw2{transform-origin:244px 342px}
+.key .abs-img{position:absolute;max-width:none;pointer-events:none}
+.key .inner{position:absolute;left:16.24px;top:385.79px;width:455.52px;height:533.3px;border-radius:37.6px;
+  background:var(--cc);box-shadow:3px 5px 7px var(--cs),inset 3px 4px 4px rgba(255,255,255,.9),inset -3px -5px 6px var(--ci)}
+.key .photo{position:absolute;left:40.6px;top:404.59px;width:407.7px;height:494.79px;border-radius:37.6px;overflow:hidden;background:#eee}
+.key .photo img{width:100%;height:100%;object-fit:cover}
+.key .photo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1.7px 4.3px 3.4px var(--ci)}
+.key.c0{--cc:#d9faad;--cs:rgba(87,156,73,.25);--ci:#a2df81}
+.key.c1{--cc:#ade9fa;--cs:rgba(73,141,156,.25);--ci:#81d6df}
+.key.c2{--cc:#faadd7;--cs:rgba(156,73,99,.25);--ci:#df8198}
+.kp-arrow{position:absolute;top:322px;width:70px;height:52px;display:flex;align-items:center;justify-content:center;z-index:4;outline:none;
+  transition:transform .3s var(--ease)}
+.kp-arrow img{width:60px;height:41px;max-width:none}
+.kp-arrow.l{left:0}.kp-arrow.r{left:1370px}
+.kp-arrow.l:hover,.kp-arrow.l:focus-visible{transform:translateX(-5px)}
+.kp-arrow.r:hover,.kp-arrow.r:focus-visible{transform:translateX(5px)}
+
+/* ── Feria Kuma: armario ── */
+.km-win{position:absolute;left:430.75px;top:305.48px;width:578.6px;height:686.52px;overflow:hidden}
+.km-win img,.km-win .slide{position:absolute;left:0;top:0;width:578.6px;height:686.52px;object-fit:cover;max-width:none;will-change:transform}
+.km-pan{position:absolute;background:#dfd1a3}
+.km-arrow{position:absolute;top:806px;width:68px;height:48px;display:flex;align-items:center;justify-content:center;z-index:5;outline:none;
+  transition:transform .3s var(--ease)}
+.km-arrow img{width:60px;height:41px;max-width:none}
+.km-arrow.l{left:312px}.km-arrow.r{left:1040px}
+.km-arrow.l:hover,.km-arrow.l:focus-visible{transform:translateX(-6px)}
+.km-arrow.r:hover,.km-arrow.r:focus-visible{transform:translateX(6px)}
+
+/* ───── Páginas aún sin diseño ───── */
+.soon-msg{position:absolute;left:0;width:1440px;top:520px;text-align:center;color:var(--paper);font-weight:700;font-size:56px;letter-spacing:-2px;
+  text-shadow:0 2px 14px rgba(13,59,102,.45)}
+.soon-msg small{display:block;margin-top:14px;font-weight:400;font-size:26px;letter-spacing:-.8px}
+
+@media (prefers-reduced-motion:reduce){
+  .ticket,.back,.curl,.sel-wrap,.page{transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════════ HOME (Hero) ═════════════ -->
+<section class="page" id="p-home" aria-label="Home">
+  <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/hero-fondo.webp)"></div><div class="hue"></div></div>
+  <div class="stage" data-h="1024">
+    <div class="col" data-x="38"></div>
+    <div class="col" data-x="269"></div>
+    <div class="col" data-x="499"></div>
+
+    <div class="bar-blur" style="left:-1129px;top:95px;width:4000px;height:230px;transform:rotate(1.83deg) skewX(.42deg);transform-origin:50% 50%;top:95.4px;left:-1123.9px"></div>
+    <div class="bar-wrap mult" style="left:-1123.9px;top:64px;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
+
+    <div class="title-box" style="left:87.81px;top:100.5px;width:754.13px;height:223.31px">
+      <h1 class="hero-title" style="transform:rotate(1.82deg) skewX(.4deg)"><b>Magalí Lucente</b><span>Junior Designer</span></h1>
+    </div>
+
+    <img class="phone" src="assets/ui/phone.png" alt="">
+    <div class="sel-wrap" id="sel"><div class="sel"></div></div>
+    <div class="menu">
+      <h2><span class="l1">Welcome</span><span class="l2">to my portfolio</span></h2>
+      <p class="intro">Hi, I’m Magalí. I’m a Junior Graphic Designer and Senior Illustrator.
+Here are some projects I’ve worked on:</p>
+      <nav class="links" id="menu" aria-label="Projects">
+        <a href="#events"        style="top:0"><span>Events</span></a>
+        <a href="#brands"        style="top:57.5px"><span>Brands</span></a>
+        <a href="#posters"       style="top:115px"><span>Posters</span></a>
+        <a href="#illustrations" style="top:172.5px"><span>Illustrations</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ EVENTS ═════════════ -->
+<section class="page" id="p-events" aria-label="Events" aria-hidden="true">
+  <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/events-fondo.webp)"></div><div class="hue"></div></div>
+  <div class="stage" data-h="1043">
+    <div class="pop"></div>
+
+    <a class="ticket t-a" href="#feria-aesthetic" aria-label="Feria Aesthetic, 2026 ABR-DEC">
+      <img class="tbg" src="assets/ui/ticket-pink.png" alt="">
+      <div class="glow"></div>
+      <div class="photo" style="left:16.51px;top:11.57px"><img src="assets/img/aesthetic/10.webp" alt="" style="width:130.12%;height:121.34%;left:-2.71%;top:-3.99%"></div>
+      <p class="name" style="left:22.53px;top:576.57px;font-size:42.66px;color:#fff">FERIA AESTHETIC</p>
+      <div class="dash" style="left:39.94px;top:687.35px"></div>
+      <div class="stub" style="left:19.66px;top:725.57px"></div>
+      <div class="code" style="left:36.3px;top:750.53px;width:362.88px;height:69.83px"><img src="assets/ui/barcode-a.png" alt=""></div>
+      <p class="date" style="left:35.24px;top:829.42px;font-size:34.917px;color:#ff9cf3">2026 ABR-DEC</p>
+    </a>
+
+    <a class="ticket t-k" href="#kpop-station" aria-label="KPOP Station, 2026 September">
+      <img class="tbg" src="assets/ui/ticket-blue.png" alt="">
+      <div class="glow"></div>
+      <div class="photo" style="left:9.78px;top:11.57px"><img src="assets/img/kpop/flyer2.webp" alt="" style="width:116.66%;height:108.78%;left:-6.94%;top:-3.57%"></div>
+      <p class="name" style="left:31.34px;top:574.22px;font-size:50.596px;color:#f8f9f0">KPOP STATION</p>
+      <div class="dash" style="left:48.85px;top:687.42px"></div>
+      <div class="stub" style="left:19.69px;top:723.22px"></div>
+      <div class="code" style="left:37.33px;top:743.49px;width:355.27px;height:81.9px"><img src="assets/ui/barcode-k.png" alt=""></div>
+      <p class="date" style="left:36.89px;top:837.4px;font-size:34.917px;color:#50d6f6">2026 SEPTEMBER</p>
+    </a>
+
+    <a class="ticket t-u" href="#feria-kuma" aria-label="Feria Kuma, 2027 March">
+      <img class="tbg" src="assets/ui/ticket-red.png" alt="">
+      <div class="glow"></div>
+      <div class="photo" style="left:17.33px;top:11.59px"><img src="assets/img/kuma/feria-kuwa2.webp" alt="" style="width:117.22%;height:109.3%;left:-5.61%;top:-6.02%"></div>
+      <p class="name" style="left:26.4px;top:572.1px;font-size:59.35px;color:#ede48f">FERIA KUMA</p>
+      <div class="dash" style="left:38.85px;top:687.32px;--dc:#ede48f"></div>
+      <div class="stub" style="left:19.69px;top:725.22px;background:#ede48f"></div>
+      <div class="code" style="left:37.66px;top:737.57px;width:350.11px;height:92.96px"><img src="assets/ui/barcode-u.png" alt=""></div>
+      <p class="date" style="left:37.21px;top:835.2px;font-size:34.917px;color:#ce2707">2027 MARCH</p>
+    </a>
+
+    <a class="back" href="#home" style="left:29px;top:991px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg>Home</a>
+  </div>
+</section>
+
+<!-- ═════════════ FERIA AESTHETIC ═════════════ -->
+<section class="page" id="p-aesthetic" aria-label="Feria Aesthetic" aria-hidden="true">
+  <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/city-blur.webp)"></div><div class="hue"></div><div class="soft"></div></div>
+  <div class="stage" data-h="1024">
+    <div class="bar-blur" style="left:-1123.9px;top:31.4px;width:4000px;height:230px;transform:rotate(1.83deg) skewX(.42deg);backdrop-filter:blur(0)"></div>
+    <div class="bar-wrap mult" style="left:-1190px;top:0;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
+
+    <div class="title-box" style="left:28.46px;top:52px;width:677.24px;height:200.61px">
+      <h1 style="margin:0;width:673.13px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;transform:rotate(1.83deg) skewX(.4deg)">Feria Aesthetic</h1>
+    </div>
+    <div class="title-box" style="left:734.07px;top:72px;width:655.42px;height:148.07px">
+      <p class="about" style="transform:rotate(1.83deg)">Logo design and flyers crafted for Feria Aesthetic, a monthly fashion showcase across Buenos Aires that embraces a fresh thematic each edition while maintaining the brand’s distinctive alternative edge, keeping the commitment to innovative graphic solutions that capture evolving aesthetics without losing the core identity.</p>
+    </div>
+
+    <div class="rev" id="rev">
+      <div class="slot-pg l" id="pgL"><img class="under" alt=""><img class="leaf" alt="Left page"></div>
+      <div class="slot-pg r" id="pgR"><img class="under" alt=""><img class="leaf" alt="Right page"></div>
+      <button class="curl prev" id="prev" aria-label="Previous page"></button>
+      <button class="curl next" id="next" aria-label="Next page"></button>
+      <div class="light" style="left:1091.9px;top:142.2px;width:198.21px;height:743.12px"></div>
+      <div class="light" style="left:743.3px;top:234.3px;width:198.21px;height:743.12px"></div>
+      <div class="light" style="left:1375.5px;top:450.9px;width:108.22px;height:528.47px"></div>
+      <div class="light" style="left:411.5px;top:131.3px;width:108.22px;height:528.47px"></div>
+    </div>
+    
+
+    <a class="back" href="#events" style="left:26px;top:20px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg>Events</a>
+  </div>
+</section>
+
+
+<!-- ═════════════ KPOP STATION ═════════════ -->
+<section class="page" id="p-kpop" aria-label="KPOP Station" aria-hidden="true">
+  <div class="bg"><div class="nb"></div><div class="cb"></div><div class="soft"></div></div>
+  <div class="stage" data-h="1024">
+    <div class="keys" id="keys"></div>
+    <div class="bar-blur" style="left:-1190px;top:20px;width:4000px;height:240px;transform:rotate(1.83deg) skewX(.42deg);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)"></div>
+    <div class="bar-wrap mult" style="left:-1190px;top:14px;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
+    <div class="title-box" style="left:32px;top:25px;width:677.24px;height:200.61px">
+      <h1 style="margin:0;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">KPOP Station</h1>
+    </div>
+    <div class="title-box" style="left:721px;top:91px;width:655px;height:130px;align-items:flex-start;justify-content:flex-start">
+      <p class="about" style="width:655px;transform:rotate(1.83deg);transform-origin:0 0">Vibrant flyers and a custom logo designed to capture the energetic and bubbly aesthetic of KPOP culture and dance fandom. This tailored visual identity showcases dynamic, culturally-inspired graphic design solutions that resonate with event audiences and elevate brand presence.</p>
+    </div>
+    <button class="kp-arrow l" id="kpPrev" aria-label="Previous"><img src="assets/ui/arrow-left-w.png" alt=""></button>
+    <button class="kp-arrow r" id="kpNext" aria-label="Next"><img src="assets/ui/arrow-right-w.png" alt=""></button>
+    <a class="ret" href="#events" aria-label="Back to Events" style="left:8px;top:966px"><img src="assets/ui/return.png" alt=""></a>
+  </div>
+</section>
+
+<!-- ═════════════ FERIA KUMA ═════════════ -->
+<section class="page" id="p-kuma" aria-label="Feria Kuma" aria-hidden="true">
+  <div class="bg" style="background:#dfd1a3"></div>
+  <div class="stage" data-h="1024">
+    <img class="abs" src="assets/ui/kuma-shoji.png" alt="" style="left:0;top:0;width:1440px;height:996px;max-width:none">
+    <div class="abs" style="left:-2000px;width:5440px;top:960px;height:200px;background:#301b0c"></div>
+    <div class="km-win" id="kmWin"></div>
+    <div class="km-pan" style="left:280.48px;top:292.47px;width:150.27px;height:465px"></div>
+    <div class="km-pan" style="left:1009.35px;top:292.47px;width:150.27px;height:465px"></div>
+    <div class="km-pan" style="left:280.48px;top:155.21px;width:879.13px;height:125.42px"></div>
+    <img class="abs" src="assets/ui/kuma-cabinet.png" alt="" style="left:268.7px;top:123.3px;width:895px;height:879px;max-width:none;pointer-events:none">
+    <div class="abs" style="left:0;top:992px;width:1440px;height:32px;background:#301b0c"></div>
+    <button class="km-arrow l" id="kmPrev" aria-label="Previous image"><img src="assets/ui/kuma-arrow-l.png" alt=""></button>
+    <button class="km-arrow r" id="kmNext" aria-label="Next image"><img src="assets/ui/kuma-arrow-r.png" alt=""></button>
+    <div class="bar-blur" style="left:-1190px;top:30px;width:4000px;height:225px;transform:rotate(-.2deg);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)"></div>
+    <div class="bar-wrap mult" style="left:-1190px;top:24.91px;width:4000px;height:237.1px"><div class="bar" style="width:4000px;height:237.1px;transform:rotate(-.2deg) skewX(.42deg)"></div></div>
+    <div class="title-box" style="left:-98px;top:67px;width:900px;height:242px;align-items:flex-start;padding-top:5px">
+      <h1 style="margin:0;text-align:center;color:var(--paper);font-weight:700;font-size:136.125px;line-height:1;letter-spacing:-8.1675px;white-space:nowrap;transform:rotate(-.21deg) skewX(.4deg)">Feria Kuma</h1>
+    </div>
+    <div class="title-box" style="left:736px;top:84px;width:690px;height:130px;align-items:flex-start;justify-content:flex-start">
+      <p style="margin:0;width:690px;font-size:38.426px;line-height:1;letter-spacing:-2.6898px;color:var(--paper);transform:rotate(-.21deg);transform-origin:0 0">Vibrant and meticulously crafted flyers for Feria Kuma, an Asian-inspired event that perfectly blends cultural elegance with modern design.</p>
+    </div>
+    <a class="ret" href="#events" aria-label="Back to Events" style="left:20px;top:966px"><img src="assets/ui/return.png" alt=""></a>
+  </div>
+</section>
+
+<!-- ═════════════ Páginas pendientes (KPOP, KUMA, Brands, Posters, Illustrations) ═════════════ -->
+<section class="page" id="p-soon" aria-label="Coming soon" aria-hidden="true">
+  <div class="bg"><div class="grad" style="background:linear-gradient(180deg,#ffeae5,#98e8ff)"></div><div class="img" style="background-image:url(assets/ui/events-fondo.webp)"></div><div class="hue"></div></div>
+  <div class="stage" data-h="1024">
+    <div class="pop" style="top:300px"></div>
+    <div class="bar-blur" style="left:-1123.9px;top:31.4px;width:4000px;height:230px;transform:rotate(1.83deg) skewX(.42deg);backdrop-filter:blur(0)"></div>
+    <div class="bar-wrap mult" style="left:-1190px;top:0;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
+    <div class="title-box" style="left:36.46px;top:51px;width:1367px;height:200.61px;justify-content:flex-start">
+      <h1 id="soonTitle" style="margin:0 0 0 0;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;transform:rotate(1.83deg) skewX(.4deg);white-space:nowrap"></h1>
+    </div>
+    <div class="soon-msg">Coming soon<small>This page is still being built.</small></div>
+    <a class="back" id="soonBack" href="#home" style="left:26px;top:20px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg><span id="soonBackLabel">Home</span></a>
+  </div>
+</section>
+
+<script src="js/manifest.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ───────────── Rutas (jerarquía: Home › Events › Feria …) ─────────────
+   Hash simple (#events, #feria-aesthetic…) para que funcione también dentro del visor de artefactos.
+   Cada nivel es una página y se llega desde el nivel anterior con un clic. */
+const ROUTES = {
+  '':                 {page:'home'},
+  'home':             {page:'home'},
+  'events':           {page:'events', title:'Events'},
+  'feria-aesthetic':  {page:'aesthetic', title:'Feria Aesthetic'},
+  'kpop-station':     {page:'kpop', title:'KPOP Station'},
+  'feria-kuma':       {page:'kuma', title:'Feria Kuma'},
+  'brands':           {page:'soon', title:'Brands',        parent:['home','Home']},
+  'posters':          {page:'soon', title:'Posters',       parent:['home','Home']},
+  'illustrations':    {page:'soon', title:'Illustrations', parent:['home','Home']}
+};
+const pages = {home:p('p-home'), events:p('p-events'), aesthetic:p('p-aesthetic'), kpop:p('p-kpop'), kuma:p('p-kuma'), soon:p('p-soon')};
+function p(id){return document.getElementById(id)}
+let current = null;
+
+function route(){
+  const key = location.hash.replace(/^#\/?/,'').replace(/\/+$/,'');
+  const r = ROUTES[key] || ROUTES[''];
+  if(r.page==='soon'){
+    p('soonTitle').textContent = r.title;
+    p('soonBack').setAttribute('href','#'+r.parent[0]);
+    p('soonBackLabel').textContent = r.parent[1];
+  }
+  for(const [name,el] of Object.entries(pages)){
+    const on = name===r.page;
+    el.classList.toggle('active',on);
+    el.setAttribute('aria-hidden',on?'false':'true');
+  }
+  if(r.page==='home') heroResume(); else heroPause();
+  if(r.page!=='events') resetTickets();
+  if(r.page==='kpop') kpStart(); else kpStop();
+  document.title = (r.title ? r.title+' — ' : '') + 'Magalí Lucente — Junior Designer';
+  current = r.page;
+}
+window.addEventListener('hashchange',route);
+
+/* ───────────── Escala del lienzo de Figma a la ventana ───────────── */
+function fit(){
+  const vw=innerWidth, vh=innerHeight;
+  document.querySelectorAll('.stage').forEach(st=>{
+    const H=+st.dataset.h, s=Math.min(vw/1440, vh/H);
+    st.style.zoom=s;
+    st.style.left=((vw-1440*s)/2/s)+'px';
+    st.style.top=((vh-H*s)/2/s)+'px';
+  });
+}
+window.addEventListener('resize',fit);
+
+/* ───────────── HERO: columnas de ventanas con scroll infinito ─────────────
+   Izquierda ↑ · Centro ↓ · Derecha ↑. Las imágenes salen al azar de todo el
+   banco (window.PORTFOLIO_IMAGES), así que cualquier proyecto nuevo del
+   manifiesto aparece solo. */
+const bank = Object.values(window.PORTFOLIO_IMAGES||{}).flat();
+const PITCH=269, N=10, SPAN=PITCH*N, MIN=-400;
+const SPEED = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 20; // px/seg (lento, para apreciar cada imagen)
+const COLS = [
+  {el:document.querySelectorAll('.col')[0], dir:-1, start:-297},
+  {el:document.querySelectorAll('.col')[1], dir: 1, start:-172},
+  {el:document.querySelectorAll('.col')[2], dir:-1, start:-297}
+];
+const wins=[];
+let deck=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextFromDeck(avoid){
+  if(!bank.length) return null;
+  for(let tries=0;tries<2;tries++){
+    if(!deck.length) deck=shuffle(bank.slice());
+    for(let i=deck.length-1;i>=0;i--){ if(!avoid.has(deck[i])) return deck.splice(i,1)[0]; }
+    deck=shuffle(bank.slice());
+  }
+  return bank[Math.floor(Math.random()*bank.length)];
+}
+function show(w,item){
+  w.item=item; if(!item) return;
+  const img=document.createElement('img');
+  img.alt=''; img.decoding='async'; img.src=item.thumb;
+  const swap=()=>{ const old=w.slotEl.querySelector('img'); w.slotEl.appendChild(img); requestAnimationFrame(()=>img.classList.add('on')); if(old) setTimeout(()=>old.remove(),1100); };
+  (img.decode? img.decode().then(swap,swap) : (img.onload=swap));
+}
+COLS.forEach((c,ci)=>{
+  for(let i=0;i<N;i++){
+    const w=document.createElement('div'); w.className='win';
+    w.innerHTML='<img class="chrome" src="assets/ui/window.png" alt=""><div class="slot"></div>';
+    const slotEl=w.lastChild; c.el.appendChild(w);
+    const o={el:w,slotEl:slotEl,base:c.start+PITCH*i,dir:c.dir,y:0,item:null,col:ci};
+    wins.push(o);
+  }
+});
+wins.forEach(w=>show(w,nextFromDeck(new Set(wins.map(x=>x.item)))));
+let off=0, last=0, raf=0, running=false;
+function place(first){
+  for(const w of wins){
+    const y = MIN + (((w.base + w.dir*off - MIN) % SPAN)+SPAN)%SPAN;
+    if(!first && Math.abs(y-w.y)>SPAN/2){            // volvió a entrar por el otro extremo → imagen nueva
+      const visible=new Set(wins.filter(x=>x.y>-320&&x.y<1350).map(x=>x.item));
+      show(w,nextFromDeck(visible));
+    }
+    w.y=y;
+    w.el.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';
+  }
+}
+function tick(t){
+  if(!running) return;
+  const dt=Math.min((t-last)/1000,.1); last=t; off+=SPEED*dt; place(false);
+  raf=requestAnimationFrame(tick);
+}
+function heroResume(){ if(running) return; running=true; last=performance.now(); raf=requestAnimationFrame(tick); }
+function heroPause(){ running=false; cancelAnimationFrame(raf); }
+COLS.forEach(c=>{c.el.style.left=''});
+document.querySelectorAll('.col').forEach(el=>{el.style.left=el.dataset.x+'px'});
+place(true);
+// precarga en segundo plano del resto de miniaturas
+setTimeout(()=>bank.forEach(b=>{const i=new Image();i.src=b.thumb}),1500);
+
+/* ───────────── HERO: menú con barra roja que se desliza ───────────── */
+const sel=p('sel'), links=[...document.querySelectorAll('#menu a')];
+let selOn=false, hideT=0;
+function activate(i){
+  clearTimeout(hideT);
+  const y=i*57.47, x=-i*1.834;
+  if(!selOn){ sel.classList.add('snap'); sel.style.transform='translate('+x+'px,'+y+'px)'; void sel.offsetWidth; sel.classList.remove('snap'); }
+  else sel.style.transform='translate('+x+'px,'+y+'px)';
+  sel.classList.add('on'); selOn=true;
+  links.forEach((a,k)=>a.classList.toggle('hot',k===i));
+}
+function deactivate(){
+  hideT=setTimeout(()=>{ sel.classList.remove('on'); selOn=false; links.forEach(a=>a.classList.remove('hot')); },60);
+}
+links.forEach((a,i)=>{
+  a.addEventListener('mouseenter',()=>activate(i));
+  a.addEventListener('focus',()=>activate(i));
+  a.addEventListener('mouseleave',deactivate);
+  a.addEventListener('blur',deactivate);
+});
+
+/* ───────────── FERIA AESTHETIC: revista de 2 páginas ───────────── */
+const pagesA = (window.PORTFOLIO_IMAGES.aesthetic||[]).filter(x=>!/\/13\.webp$/.test(x.src)).map(x=>x.src);
+pagesA.forEach(u=>{const i=new Image();i.src=u});
+const spreads = Math.ceil(pagesA.length/2);
+let sp=0, busy=false;
+const L=p('pgL'), R=p('pgR');
+const Lleaf=L.querySelector('.leaf'), Lunder=L.querySelector('.under');
+const Rleaf=R.querySelector('.leaf'), Runder=R.querySelector('.under');
+const btnPrev=p('prev'), btnNext=p('next');
+const blank='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="5"><defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="0"><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#d5d5d5"/></linearGradient></defs><rect width="4" height="5" fill="url(#g)"/></svg>');
+const src=(i)=>pagesA[i]||blank;
+function setSpread(s){
+  Lleaf.src=src(2*s); Rleaf.src=src(2*s+1);
+  Lunder.src=''; Runder.src='';
+  btnPrev.disabled = s<=0; btnNext.disabled = s>=spreads-1;
+}
+const NS=10, PW=606.11, PH=735.57, SW=PW/NS, BM=22;
+function buildFlip(side,url){
+  const root=document.createElement('div'); root.className='flip';
+  root.style.cssText='position:absolute;inset:0;transform-style:preserve-3d;transform-origin:'+(side==='r'?'0 50%':'100% 50%');
+  const strips=[]; let parent=root;
+  for(let i=0;i<NS;i++){
+    const d=document.createElement('div');
+    const col = side==='r' ? i : NS-1-i;
+    let rad='';
+    if(i===NS-1) rad = side==='r' ? '0 10.817px 29.207px 0' : '10.817px 0 0 36.779px';
+    d.style.cssText='position:absolute;top:0;height:'+PH+'px;width:'+(SW+.8)+'px;transform-style:preserve-3d;backface-visibility:hidden;'+
+      'transform-origin:'+(side==='r'?'0 50%':'100% 50%')+';background-image:url("'+url+'");background-size:'+PW+'px '+PH+'px;background-position:'+(-col*SW)+'px 0;'+
+      (rad?'border-radius:'+rad+';':'')+
+      'left:'+(i===0 ? (side==='r'?0:PW-SW-.8) : (side==='r'?SW:-SW))+'px';
+    parent.appendChild(d); strips.push(d); parent=d;
+  }
+  return {root,strips};
+}
+function setFlip(fl,side,th,bend){
+  const sg = side==='r' ? -1 : 1;
+  fl.root.style.transform='rotateY('+(sg*th)+'deg)';
+  fl.strips.forEach((d,i)=>{
+    const tot = th + bend*i/(NS-1);
+    d.style.transform = i? 'rotateY('+(sg*bend/(NS-1))+'deg)' : 'none';
+    const sh = Math.sin(Math.min(Math.max(tot,0),90)*Math.PI/180);
+    d.style.filter = 'brightness('+(1-.16*sh*(.55+.45*i/(NS-1)))+')';
+  });
+}
+// fase 1 = la hoja se levanta (borde adelantado) · fase 2 = la hoja baja (borde rezagado)
+function runFlip(side,leaf,url,phase){
+  return new Promise(res=>{
+    const slot=leaf.parentNode, fl=buildFlip(side,url);
+    slot.appendChild(fl.root); leaf.style.visibility='hidden';
+    const D = phase===1 ? 230 : 270, t0=performance.now();
+    (function step(now){
+      const t=Math.min(1,(now-t0)/D);
+      const e = phase===1 ? Math.pow(t,1.7) : 1-Math.pow(1-t,2.2);
+      const th = phase===1 ? 90*e : 90*(1-e);
+      const bend = (phase===1?1:-1)*BM*Math.sin(Math.PI*t);
+      setFlip(fl,side,th,bend);
+      if(t<1) requestAnimationFrame(step);
+      else { fl.root.remove(); res(); }
+    })(t0);
+  });
+}
+async function turn(dir){
+  const t=sp+dir; if(busy||t<0||t>=spreads) return; busy=true;
+  if(dir>0){
+    Lunder.src=src(2*sp); Runder.src=src(2*t+1);
+    await runFlip('r',Rleaf,src(2*sp+1),1);
+    Rleaf.src=src(2*t+1); Rleaf.style.visibility='';
+    await runFlip('l',Lleaf,src(2*t),2);
+    Lleaf.src=src(2*t); Lleaf.style.visibility='';
+  }else{
+    Lunder.src=src(2*t); Runder.src=src(2*sp+1);
+    await runFlip('l',Lleaf,src(2*sp),1);
+    Lleaf.src=src(2*t); Lleaf.style.visibility='';
+    await runFlip('r',Rleaf,src(2*t+1),2);
+    Rleaf.src=src(2*t+1); Rleaf.style.visibility='';
+  }
+  sp=t; setSpread(sp); busy=false;
+}
+btnNext.addEventListener('click',()=>turn(1));
+btnPrev.addEventListener('click',()=>turn(-1));
+addEventListener('keydown',e=>{
+  if(current!=='aesthetic') return;
+  if(e.key==='ArrowRight') turn(1); else if(e.key==='ArrowLeft') turn(-1);
+});
+// clic en la mitad de una página también pasa de página
+Rleaf.addEventListener('click',()=>turn(1));
+Lleaf.addEventListener('click',()=>turn(-1));
+Rleaf.style.cursor=Lleaf.style.cursor='pointer';
+setSpread(0);
+
+
+/* ───────────── EVENTS: troquel del ticket ───────────── */
+const TW=432.716, TH=915, TY=686, TR=18;
+const CLIP_TOP="path('M0 0H"+TW+"V"+(TY-TR)+"A"+TR+" "+TR+" 0 0 0 "+(TW-TR)+" "+TY+"H"+TR+"A"+TR+" "+TR+" 0 0 0 0 "+(TY-TR)+"Z')";
+const CLIP_STUB="path('M"+TR+" "+TY+"H"+(TW-TR)+"A"+TR+" "+TR+" 0 0 0 "+TW+" "+(TY+TR)+"V"+TH+"H0V"+(TY+TR)+"A"+TR+" "+TR+" 0 0 0 "+TR+" "+TY+"Z')";
+let tearing=false;
+function resetTickets(){
+  document.querySelectorAll('.ticket').forEach(t=>{
+    t.classList.remove('tearing'); t.querySelectorAll('.tw').forEach(n=>n.remove());
+  });
+  tearing=false;
+}
+function tear(t,href){
+  tearing=true; t.classList.add('tearing');
+  const kids=[...t.children];
+  const mk=(clip)=>{
+    const w=document.createElement('div'); w.className='tw';
+    const q=document.createElement('div'); q.className='tp'; q.style.clipPath=clip;
+    kids.forEach(k=>q.appendChild(k.cloneNode(true)));
+    w.appendChild(q); t.appendChild(w); return w;
+  };
+  const top=mk(CLIP_TOP), stub=mk(CLIP_STUB);
+  stub.style.transformOrigin='40px '+TY+'px';
+  top.style.transformOrigin='50% 0';
+  top.animate([
+    {transform:'translateY(0) rotate(0)'},
+    {transform:'translateY(-7px) rotate(-.6deg)',offset:.22},
+    {transform:'translateY(0) rotate(0)'}
+  ],{duration:520,easing:'ease-out',fill:'both'});
+  stub.animate([
+    {transform:'translate(0,0) rotate(0)',easing:'ease-in'},
+    {transform:'translate(-3px,8px) rotate(2.5deg)',offset:.14,easing:'ease-out'},
+    {transform:'translate(-18px,46px) rotate(9deg)',offset:.34,easing:'ease-in-out'},
+    {transform:'translate(-34px,112px) rotate(14deg)',offset:.52,easing:'cubic-bezier(.5,0,.9,.6)'},
+    {transform:'translate(-70px,1100px) rotate(28deg)',offset:1}
+  ],{duration:1100,fill:'both'});
+  setTimeout(()=>{ location.hash=href; },920);
+}
+document.querySelectorAll('.ticket').forEach(t=>{
+  t.addEventListener('click',e=>{
+    if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    if(tearing) return;
+    const href=t.getAttribute('href').slice(1);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){ location.hash=href; return; }
+    tear(t,href);
+  });
+});
+
+/* ───────────── KPOP: llaveros con física ───────────── */
+const KP = ['flyer2','cronograma2','como-llegar2','convo-stands-2','planos-ig2','perfil','purinpott','illustration','2']
+  .map(n=>'assets/img/kpop/'+n+'.webp');
+const KP_PITCH=517, KP_X0=44, KP_POOL=6, KP_N=KP.length;
+const mod=(a,n)=>((a%n)+n)%n;
+const keysEl=p('keys'), kEls=[];
+for(let j=0;j<KP_POOL;j++){
+  const k=document.createElement('div'); k.className='key'; k.dataset.n='x';
+  k.innerHTML='<div class="sw1">'+
+    [-138,-82.5,-27,29.4,85,140.5].map(y=>'<img class="abs-img" src="assets/ui/chain.png" alt="" style="left:216.6px;top:'+y+'px;width:75.8px;height:75.8px">').join('')+
+    '<div class="sw2"><img class="abs-img card" alt="" style="left:-3.5px;top:302.5px;width:495px;height:646px"><div class="inner"></div><div class="photo"><img alt="" draggable="false"></div></div>'+
+    '<img class="abs-img" src="assets/ui/ring.png" alt="" style="left:165.5px;top:178px;width:177px;height:177px"></div>';
+  keysEl.appendChild(k);
+  kEls.push({el:k,sw1:k.querySelector('.sw1'),sw2:k.querySelector('.sw2'),card:k.querySelector('.card'),img:k.querySelector('.photo img'),
+    a1:0,w1:0,a2:0,w2:0,gain:.85+Math.random()*.3,ph:Math.random()*6.28});
+}
+const CARD=['card-green','card-blue','card-pink'];
+let kpPos=0, kpTarget=0, kpRaf=0, kpLast=0, snapT=0, kpOn=false;
+function kpAssign(){
+  const base=Math.floor(kpPos/KP_PITCH);
+  for(let n=base-1;n<=base+4;n++){
+    const o=kEls[mod(n,KP_POOL)];
+    if(o.n!==n){
+      o.n=n; const idx=mod(n,KP_N), c=idx%3;
+      o.el.className='key c'+c; o.card.src='assets/ui/'+CARD[c]+'.png'; o.img.src=KP[idx];
+    }
+    o.x=KP_X0+n*KP_PITCH-kpPos;
+  }
+}
+let kpV=0;
+function kpFrame(now){
+  const dt=Math.min(.033,(now-kpLast)/1000||.016); kpLast=now;
+  // posición: muelle críticamente amortiguado (velocidad continua → aceleración suave)
+  const K=170, C=2*Math.sqrt(K);
+  const accP=K*(kpTarget-kpPos)-C*kpV;
+  kpV+=accP*dt; kpPos+=kpV*dt;
+  if(Math.abs(kpTarget-kpPos)<.03&&Math.abs(kpV)<.5){ kpPos=kpTarget; kpV=0; }
+  kpAssign();
+  const t=now/1000;
+  for(const o of kEls){
+    if(o.n===undefined||o.n==='x') continue;
+    // péndulo doble: cadena+aro (a1) y tarjeta (a2). El carril empuja con su aceleración y velocidad.
+    const push=(-accP*.00032 - kpV*.0005)*o.gain;
+    const f1=-30*o.a1 - 2.2*o.w1 + push + Math.sin(t*1.3+o.ph)*.03;
+    o.w1+=f1*dt; o.a1+=o.w1*dt;
+    const f2=-46*o.a2 - 2.4*o.w2 + push*.8 - f1*.55;
+    o.w2+=f2*dt; o.a2+=o.w2*dt;
+    o.a1=Math.max(-.22,Math.min(.22,o.a1)); o.a2=Math.max(-.38,Math.min(.38,o.a2));
+    o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,0,0)';
+    o.el.style.visibility=(o.x<-468||o.x>1500)?'hidden':'';
+    o.sw1.style.transform='rotate('+(o.a1*57.296).toFixed(3)+'deg)';
+    o.sw2.style.transform='rotate('+(o.a2*57.296).toFixed(3)+'deg)';
+  }
+  const calm=kpV===0 && kpPos===kpTarget && kEls.every(o=>Math.abs(o.a1)<.0006&&Math.abs(o.a2)<.0006&&Math.abs(o.w1)<.003&&Math.abs(o.w2)<.003);
+  if(kpOn && !calm) kpRaf=requestAnimationFrame(kpFrame); else kpRaf=0;
+}
+function kpKick(){ if(kpOn && !kpRaf){ kpLast=performance.now(); kpRaf=requestAnimationFrame(kpFrame); } }
+function kpStart(){ kpOn=true; kpKick(); }
+function kpStop(){ kpOn=false; cancelAnimationFrame(kpRaf); kpRaf=0; }
+function kpSnap(){ kpTarget=Math.round(kpTarget/KP_PITCH)*KP_PITCH; kpKick(); }
+function kpStep(d){ kpTarget=Math.round(kpTarget/KP_PITCH)*KP_PITCH + d*KP_PITCH; kpKick(); }
+p('kpNext').addEventListener('click',()=>kpStep(1));
+p('kpPrev').addEventListener('click',()=>kpStep(-1));
+pages.kpop.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  kpTarget += d*(e.deltaMode===1?32:1)*1.1; kpKick();
+  clearTimeout(snapT); snapT=setTimeout(kpSnap,140);
+},{passive:false});
+let drag=null;
+pages.kpop.addEventListener('pointerdown',e=>{ if(e.target.closest('button,a')) return; drag={x:e.clientX,t:kpTarget}; });
+addEventListener('pointermove',e=>{ if(!drag) return; const z=parseFloat(pages.kpop.querySelector('.stage').style.zoom)||1; kpTarget=drag.t-(e.clientX-drag.x)/z; kpKick(); });
+addEventListener('pointerup',()=>{ if(drag){ drag=null; kpSnap(); } });
+addEventListener('keydown',e=>{
+  if(current!=='kpop') return;
+  if(e.key==='ArrowRight') kpStep(1); else if(e.key==='ArrowLeft') kpStep(-1);
+});
+kpAssign();
+for(const o of kEls){ if(o.n!=='x'){ o.el.style.transform='translate3d('+o.x+'px,0,0)'; o.el.style.visibility=(o.x<-468||o.x>1500)?'hidden':''; } }
+
+/* ───────────── KUMA: armario con slideshow ───────────── */
+const KM = ['feria-kuwa2','flyer-llavero','convo','kuma-stories'].map(n=>'assets/img/kuma/'+n+'.webp');
+const kmWin=p('kmWin'), kmImgs=KM.map(u=>{
+  let i;
+  if(/kuma-stories/.test(u)){
+    // imagen vertical 9:16: se ve entera (contain) y se repite en mosaico en los espacios libres
+    i=document.createElement('div'); i.className='slide'; i.setAttribute('role','img'); i.setAttribute('aria-label','Feria Kuma stories');
+    const h=686.52, w=h*1080/1920;
+    i.style.cssText='background:url('+u+') center center/'+w+'px '+h+'px repeat;';
+  }else{ i=document.createElement('img'); i.src=u; i.alt='Feria Kuma flyer'; }
+  i.style.visibility='hidden'; kmWin.appendChild(i); return i;
+});
+let km=0, kmBusy=false, kmQueue=0;
+kmImgs[0].style.visibility='inherit';
+const KM_SHIFT=585;
+async function kmGo(dir){
+  if(kmBusy){ kmQueue=dir; return; }
+  kmBusy=true;
+  const from=kmImgs[km], n=mod(km+dir,KM.length), to=kmImgs[n];
+  to.style.visibility='inherit'; to.style.transform='translateX('+(dir*KM_SHIFT)+'px)';
+  const opt={duration:420,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'};
+  await Promise.all([
+    from.animate([{transform:'translateX(0)'},{transform:'translateX('+(-dir*KM_SHIFT)+'px)'}],opt).finished,
+    to.animate([{transform:'translateX('+(dir*KM_SHIFT)+'px)'},{transform:'translateX(0)'}],opt).finished
+  ]);
+  from.getAnimations().forEach(a=>a.cancel()); to.getAnimations().forEach(a=>a.cancel());
+  from.style.visibility='hidden'; from.style.transform=''; to.style.transform='';
+  km=n; kmBusy=false;
+  if(kmQueue){ const q=kmQueue; kmQueue=0; kmGo(q); }
+}
+p('kmNext').addEventListener('click',()=>kmGo(1));
+p('kmPrev').addEventListener('click',()=>kmGo(-1));
+addEventListener('keydown',e=>{
+  if(current!=='kuma') return;
+  if(e.key==='ArrowRight') kmGo(1); else if(e.key==='ArrowLeft') kmGo(-1);
+});
+
+/* ───────────── Arranque ───────────── */
+fit(); route();
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);
+})();
+</script>
+</body>
+</html>
