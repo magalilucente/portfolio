@@ -84,8 +84,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* ───── EVENTS ───── */
 #p-events .bg .grad{background:linear-gradient(180deg,#ffeae5,#98e8ff)}
-.pop{position:absolute;left:-3000px;width:7440px;top:352px;height:3000px;background:var(--teal);mix-blend-mode:multiply;pointer-events:none}
-.ticket{position:absolute;top:64px;width:432.716px;height:915px;display:block;outline:none;
+.pop{position:absolute;left:-3000px;width:7440px;top:385px;height:3000px;background:var(--teal);mix-blend-mode:multiply;pointer-events:none}
+.ticket{position:absolute;zoom:1.07322;top:45.66px;width:432.716px;height:915px;display:block;outline:none;
   transition:transform .45s var(--ease),filter .45s ease;filter:drop-shadow(0 6px 10px rgba(5,40,60,.28))}
 .ticket:hover,.ticket:focus-visible{transform:translateY(-14px) rotate(-.6deg);filter:drop-shadow(0 22px 22px rgba(5,40,60,.38))}
 .ticket>*{position:absolute}
@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ticket .name,.ticket .date{white-space:nowrap;font-weight:700;line-height:normal;margin:0}
 .ticket .dash{width:340.436px;height:3px;
   background:repeating-linear-gradient(90deg,var(--dc,#f7ebe8) 0 22px,transparent 22px 36px)}
-.t-a{left:41px}.t-k{left:503.966px}.t-u{left:965.965px}
+.t-a{left:116.47px}.t-k{left:679.2px}.t-u{left:1241.9px}
 .back{position:absolute;display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:700;letter-spacing:-.6px;
   color:var(--paper);padding:8px 16px 8px 12px;border-radius:999px;line-height:1;
   transition:background .3s ease,color .3s ease,transform .3s ease}
@@ -158,14 +158,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ret img{width:72px;height:52px;max-width:none}
 .ret:hover,.ret:focus-visible{transform:translateX(-5px);filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
 
-/* ── KPOP Station ── */
+/* ── KPOP Station (1920×1080) ── */
 #p-kpop .bg{background:#f6f6f6}
-#p-kpop .bg .nb{background:url(assets/ui/kpop-notebook.png) left top/auto 100% no-repeat,#f6f6f6}
+#p-kpop .bg .nb{background:url(assets/ui/kpop-notebook.png) center/cover no-repeat}
 #p-kpop .bg .cb{background:linear-gradient(180deg,rgba(26,108,148,0),rgba(26,108,148,.5));mix-blend-mode:color-burn}
 #p-kpop .bg .soft{background:#3b8ea5;mix-blend-mode:soft-light}
-.keys{position:absolute;left:0;top:0;width:1440px;height:1024px}
-.key{position:absolute;left:0;top:0;width:488px;height:1024px;will-change:transform;touch-action:pan-y}
-.key .sw1,.key .sw2{position:absolute;left:0;top:0;width:488px;height:1024px;pointer-events:none}
+.keys{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.key{position:absolute;left:0;top:0;width:488px;height:1080px;will-change:transform;touch-action:pan-y}
+.key .sw1,.key .sw2{position:absolute;left:0;top:0;width:488px;height:1080px;pointer-events:none}
 .key .sw1{transform-origin:254px -60px}
 .key .sw2{transform-origin:244px 342px}
 .key .abs-img{position:absolute;max-width:none;pointer-events:none}
@@ -177,23 +177,37 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .key.c0{--cc:#d9faad;--cs:rgba(87,156,73,.25);--ci:#a2df81}
 .key.c1{--cc:#ade9fa;--cs:rgba(73,141,156,.25);--ci:#81d6df}
 .key.c2{--cc:#faadd7;--cs:rgba(156,73,99,.25);--ci:#df8198}
-.kp-arrow{position:absolute;top:322px;width:70px;height:52px;display:flex;align-items:center;justify-content:center;z-index:4;outline:none;
-  transition:transform .3s var(--ease)}
-.kp-arrow img{width:60px;height:41px;max-width:none}
-.kp-arrow.l{left:0}.kp-arrow.r{left:1370px}
-.kp-arrow.l:hover,.kp-arrow.l:focus-visible{transform:translateX(-5px)}
-.kp-arrow.r:hover,.kp-arrow.r:focus-visible{transform:translateX(5px)}
+.kp-arrow{position:absolute;width:60px;height:41px;z-index:4;outline:none;transition:transform .3s var(--ease)}
+.kp-arrow::before{content:"";position:absolute;inset:-14px}
+.kp-arrow img{width:60px;height:41px;max-width:none;display:block}
+.kp-arrow.l{left:65px;top:331px}.kp-arrow.r{left:1828px;top:315px}
+.kp-arrow.l:hover,.kp-arrow.l:focus-visible{transform:translateX(-6px)}
+.kp-arrow.r:hover,.kp-arrow.r:focus-visible{transform:translateX(6px)}
 
-/* ── Feria Kuma: armario ── */
-.km-win{position:absolute;left:430.75px;top:305.48px;width:578.6px;height:686.52px;overflow:hidden}
-.km-win img,.km-win .slide{position:absolute;left:0;top:0;width:578.6px;height:686.52px;object-fit:cover;max-width:none;will-change:transform}
+/* ── Feria Kuma: armarios en fila (1920×1080) ── */
+#p-kuma .bg{background:linear-gradient(180deg,#dfd1a3,#d7c58b)}
+.km-scene{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.km-slot{position:absolute;left:368px;top:0;width:884px;height:1080px;will-change:transform;
+  transition:transform .62s cubic-bezier(.72,0,.18,1)}
+.km-slot.nt{transition:none}
 .km-pan{position:absolute;background:#dfd1a3}
-.km-arrow{position:absolute;top:806px;width:68px;height:48px;display:flex;align-items:center;justify-content:center;z-index:5;outline:none;
-  transition:transform .3s var(--ease)}
-.km-arrow img{width:60px;height:41px;max-width:none}
-.km-arrow.l{left:312px}.km-arrow.r{left:1040px}
-.km-arrow.l:hover,.km-arrow.l:focus-visible{transform:translateX(-6px)}
-.km-arrow.r:hover,.km-arrow.r:focus-visible{transform:translateX(6px)}
+.km-win{position:absolute;left:157px;top:305.48px;width:569.26px;height:690.84px;overflow:hidden}
+.km-win img,.km-win .slide{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.km-art{position:absolute;left:0;top:124.44px;width:893.46px;height:878.5px;max-width:none;pointer-events:none}
+.km-lat{position:absolute;left:157px;top:305.48px;width:569.26px;height:690.84px;overflow:hidden;pointer-events:none;
+  background:rgba(218,202,150,.8);-webkit-backdrop-filter:blur(2.85px);backdrop-filter:blur(2.85px);
+  opacity:1;transition:opacity .62s ease}
+.km-lat.clear{opacity:0}
+.km-lat i{position:absolute;width:117px;height:125px;border:solid #301b0c;border-width:11px 0 11px 11px}
+.km-arrow{position:absolute;width:60px;height:41px;z-index:5;outline:none;transition:transform .3s var(--ease)}
+.km-arrow::before{content:"";position:absolute;inset:-16px}
+.km-arrow img{width:60px;height:41px;max-width:none;display:block}
+.km-arrow.l{left:410px;top:813px}.km-arrow.r{left:1141px;top:813px}
+.km-arrow.l:hover,.km-arrow.l:focus-visible{transform:translateX(-7px)}
+.km-arrow.r:hover,.km-arrow.r:focus-visible{transform:translateX(7px)}
+.km-side{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+
+.stage>.legacy{transform-origin:0 0}
 
 /* ───── Páginas aún sin diseño ───── */
 .soon-msg{position:absolute;left:0;width:1440px;top:520px;text-align:center;color:var(--paper);font-weight:700;font-size:56px;letter-spacing:-2px;
@@ -210,7 +224,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <!-- ═════════════ HOME (Hero) ═════════════ -->
 <section class="page" id="p-home" aria-label="Home">
   <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/hero-fondo.webp)"></div><div class="hue"></div></div>
-  <div class="stage" data-h="1024">
+  <div class="stage" data-w="1920" data-h="1080" data-legacy="1">
     <div class="col" data-x="38"></div>
     <div class="col" data-x="269"></div>
     <div class="col" data-x="499"></div>
@@ -241,7 +255,7 @@ Here are some projects I’ve worked on:</p>
 <!-- ═════════════ EVENTS ═════════════ -->
 <section class="page" id="p-events" aria-label="Events" aria-hidden="true">
   <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/events-fondo.webp)"></div><div class="hue"></div></div>
-  <div class="stage" data-h="1043">
+  <div class="stage" data-w="1920" data-h="1080">
     <div class="pop"></div>
 
     <a class="ticket t-a" href="#feria-aesthetic" aria-label="Feria Aesthetic, 2026 ABR-DEC">
@@ -277,14 +291,14 @@ Here are some projects I’ve worked on:</p>
       <p class="date" style="left:37.21px;top:835.2px;font-size:34.917px;color:#ce2707">2027 MARCH</p>
     </a>
 
-    <a class="back" href="#home" style="left:29px;top:991px"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg>Home</a>
+    <a class="ret" href="#home" aria-label="Back to Home" style="left:23px;top:1016px"><img src="assets/ui/return.png" alt=""></a>
   </div>
 </section>
 
 <!-- ═════════════ FERIA AESTHETIC ═════════════ -->
 <section class="page" id="p-aesthetic" aria-label="Feria Aesthetic" aria-hidden="true">
   <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/city-blur.webp)"></div><div class="hue"></div><div class="soft"></div></div>
-  <div class="stage" data-h="1024">
+  <div class="stage" data-w="1920" data-h="1080" data-legacy="1">
     <div class="bar-blur" style="left:-1123.9px;top:31.4px;width:4000px;height:230px;transform:rotate(1.83deg) skewX(.42deg);backdrop-filter:blur(0)"></div>
     <div class="bar-wrap mult" style="left:-1190px;top:0;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
 
@@ -315,52 +329,47 @@ Here are some projects I’ve worked on:</p>
 <!-- ═════════════ KPOP STATION ═════════════ -->
 <section class="page" id="p-kpop" aria-label="KPOP Station" aria-hidden="true">
   <div class="bg"><div class="nb"></div><div class="cb"></div><div class="soft"></div></div>
-  <div class="stage" data-h="1024">
+  <div class="stage" data-w="1920" data-h="1080">
     <div class="keys" id="keys"></div>
-    <div class="bar-blur" style="left:-1190px;top:20px;width:4000px;height:240px;transform:rotate(1.83deg) skewX(.42deg);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)"></div>
-    <div class="bar-wrap mult" style="left:-1190px;top:14px;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
-    <div class="title-box" style="left:32px;top:25px;width:677.24px;height:200.61px">
+    <div class="bar-blur" style="left:-175px;top:18px;width:2256px;height:250px;transform:rotate(1.83deg) skewX(.42deg);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)"></div>
+    <div class="bar-wrap mult" style="left:-175.3px;top:14px;width:2256px;height:302.1px"><div class="bar" style="width:2249px;height:230.2px"></div></div>
+    <div class="title-box" id="kpTitle" style="left:204.46px;top:31px;width:677.24px;height:200.61px">
       <h1 style="margin:0;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">KPOP Station</h1>
     </div>
-    <div class="title-box" style="left:721px;top:91px;width:655px;height:130px;align-items:flex-start;justify-content:flex-start">
-      <p class="about" style="width:655px;transform:rotate(1.83deg);transform-origin:0 0">Vibrant flyers and a custom logo designed to capture the energetic and bubbly aesthetic of KPOP culture and dance fandom. This tailored visual identity showcases dynamic, culturally-inspired graphic design solutions that resonate with event audiences and elevate brand presence.</p>
+    <div class="title-box" id="kpDesc" style="left:1013.07px;top:105px;width:655.42px;height:148.07px">
+      <p class="about" style="width:655.42px;transform:rotate(1.83deg)">Vibrant flyers and a custom logo designed to capture the energetic and bubbly aesthetic of KPOP culture and dance fandom. This tailored visual identity showcases dynamic, culturally-inspired graphic design solutions that resonate with event audiences and elevate brand presence.</p>
     </div>
     <button class="kp-arrow l" id="kpPrev" aria-label="Previous"><img src="assets/ui/arrow-left-w.png" alt=""></button>
     <button class="kp-arrow r" id="kpNext" aria-label="Next"><img src="assets/ui/arrow-right-w.png" alt=""></button>
-    <a class="ret" href="#events" aria-label="Back to Events" style="left:8px;top:966px"><img src="assets/ui/return.png" alt=""></a>
+    <a class="ret" href="#events" aria-label="Back to Events" style="left:49px;top:61px"><img src="assets/ui/return.png" alt=""></a>
   </div>
 </section>
 
 <!-- ═════════════ FERIA KUMA ═════════════ -->
 <section class="page" id="p-kuma" aria-label="Feria Kuma" aria-hidden="true">
-  <div class="bg" style="background:#dfd1a3"></div>
-  <div class="stage" data-h="1024">
-    <img class="abs" src="assets/ui/kuma-shoji.png" alt="" style="left:0;top:0;width:1440px;height:996px;max-width:none">
-    <div class="abs" style="left:-2000px;width:5440px;top:960px;height:200px;background:#301b0c"></div>
-    <div class="km-win" id="kmWin"></div>
-    <div class="km-pan" style="left:280.48px;top:292.47px;width:150.27px;height:465px"></div>
-    <div class="km-pan" style="left:1009.35px;top:292.47px;width:150.27px;height:465px"></div>
-    <div class="km-pan" style="left:280.48px;top:155.21px;width:879.13px;height:125.42px"></div>
-    <img class="abs" src="assets/ui/kuma-cabinet.png" alt="" style="left:268.7px;top:123.3px;width:895px;height:879px;max-width:none;pointer-events:none">
-    <div class="abs" style="left:0;top:992px;width:1440px;height:32px;background:#301b0c"></div>
+  <div class="bg"></div>
+  <div class="stage" data-w="1920" data-h="1080">
+    <div class="abs" style="left:-3000px;width:7940px;top:754px;height:262px;background:#301b0c"></div>
+    <div class="km-scene" id="kmScene"></div>
+    <div class="abs" style="left:-3000px;width:7940px;top:992px;height:300px;background:#301b0c"></div>
     <button class="km-arrow l" id="kmPrev" aria-label="Previous image"><img src="assets/ui/kuma-arrow-l.png" alt=""></button>
     <button class="km-arrow r" id="kmNext" aria-label="Next image"><img src="assets/ui/kuma-arrow-r.png" alt=""></button>
-    <div class="bar-blur" style="left:-1190px;top:30px;width:4000px;height:225px;transform:rotate(-.2deg);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)"></div>
-    <div class="bar-wrap mult" style="left:-1190px;top:24.91px;width:4000px;height:237.1px"><div class="bar" style="width:4000px;height:237.1px;transform:rotate(-.2deg) skewX(.42deg)"></div></div>
-    <div class="title-box" style="left:-98px;top:67px;width:900px;height:242px;align-items:flex-start;padding-top:5px">
-      <h1 style="margin:0;text-align:center;color:var(--paper);font-weight:700;font-size:136.125px;line-height:1;letter-spacing:-8.1675px;white-space:nowrap;transform:rotate(-.21deg) skewX(.4deg)">Feria Kuma</h1>
+    <div class="abs" style="left:0;top:0;width:1936px;height:642px;mix-blend-mode:multiply;background:linear-gradient(to top,rgba(255,255,255,0) 50%,rgba(246,217,136,.71) 100%);pointer-events:none"></div>
+    <div class="abs" style="left:1274.8px;top:-200px;width:398px;height:1500px;mix-blend-mode:multiply;background:#d64933;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none"></div>
+    <div class="title-box" id="kmTitle" style="left:1333.8px;top:108px;width:383.63px;height:262.14px">
+      <h1 style="margin:0;width:380.86px;height:260.79px;text-align:left;color:var(--paper);font-weight:700;letter-spacing:-7.6812px;white-space:nowrap;transform:rotate(-.21deg) skewX(.4deg)"><span style="display:block;font-size:128.02px;line-height:.8;letter-spacing:-7.6812px">Feria</span><span style="display:block;font-size:105px;line-height:.8;letter-spacing:-7.6812px">Kuma</span></h1>
     </div>
-    <div class="title-box" style="left:736px;top:84px;width:690px;height:130px;align-items:flex-start;justify-content:flex-start">
-      <p style="margin:0;width:690px;font-size:38.426px;line-height:1;letter-spacing:-2.6898px;color:var(--paper);transform:rotate(-.21deg);transform-origin:0 0">Vibrant and meticulously crafted flyers for Feria Kuma, an Asian-inspired event that perfectly blends cultural elegance with modern design.</p>
+    <div class="title-box" id="kmDesc" style="left:1350.8px;top:331px;width:275.56px;height:585.58px;align-items:flex-start">
+      <p style="margin:0;width:273.46px;font-size:47px;line-height:1;letter-spacing:-3.29px;white-space:nowrap;color:var(--paper);transform:rotate(-.21deg)">Vibrant and<br>meticulously<br>crafted flyers<br>for Feria<br>Kuma, an<br>Asian-inspired<br>event that<br>perfectly<br>blends cultural<br>elegance with<br>modern design.</p>
     </div>
-    <a class="ret" href="#events" aria-label="Back to Events" style="left:20px;top:966px"><img src="assets/ui/return.png" alt=""></a>
+    <a class="ret" href="#events" aria-label="Back to Events" style="left:39px;top:1016px"><img src="assets/ui/return.png" alt=""></a>
   </div>
 </section>
 
 <!-- ═════════════ Páginas pendientes (KPOP, KUMA, Brands, Posters, Illustrations) ═════════════ -->
 <section class="page" id="p-soon" aria-label="Coming soon" aria-hidden="true">
   <div class="bg"><div class="grad" style="background:linear-gradient(180deg,#ffeae5,#98e8ff)"></div><div class="img" style="background-image:url(assets/ui/events-fondo.webp)"></div><div class="hue"></div></div>
-  <div class="stage" data-h="1024">
+  <div class="stage" data-w="1920" data-h="1080" data-legacy="1">
     <div class="pop" style="top:300px"></div>
     <div class="bar-blur" style="left:-1123.9px;top:31.4px;width:4000px;height:230px;transform:rotate(1.83deg) skewX(.42deg);backdrop-filter:blur(0)"></div>
     <div class="bar-wrap mult" style="left:-1190px;top:0;width:4000px;height:293.05px"><div class="bar" style="width:4000px;height:230.175px"></div></div>
@@ -376,6 +385,14 @@ Here are some projects I’ve worked on:</p>
 <script>
 (function(){
 'use strict';
+
+/* Páginas diseñadas a 1440×1024: se centran dentro del lienzo 1920×1080 */
+document.querySelectorAll('.stage[data-legacy]').forEach(st=>{
+  const k=1080/1024, inner=document.createElement('div'); inner.className='legacy';
+  inner.style.cssText='position:absolute;top:0;width:1440px;height:1024px;zoom:'+k+';left:'+((1920/k-1440)/2)+'px';
+  while(st.firstChild) inner.appendChild(st.firstChild);
+  st.appendChild(inner);
+});
 
 /* ───────────── Rutas (jerarquía: Home › Events › Feria …) ─────────────
    Hash simple (#events, #feria-aesthetic…) para que funcione también dentro del visor de artefactos.
@@ -420,9 +437,10 @@ window.addEventListener('hashchange',route);
 function fit(){
   const vw=innerWidth, vh=innerHeight;
   document.querySelectorAll('.stage').forEach(st=>{
-    const H=+st.dataset.h, s=Math.min(vw/1440, vh/H);
+    const W=+st.dataset.w||1440, H=+st.dataset.h, s=Math.min(vw/W, vh/H);
+    st.style.width=W+'px';
     st.style.zoom=s;
-    st.style.left=((vw-1440*s)/2/s)+'px';
+    st.style.left=((vw-W*s)/2/s)+'px';
     st.style.top=((vh-H*s)/2/s)+'px';
   });
 }
@@ -531,65 +549,24 @@ function setSpread(s){
   Lunder.src=''; Runder.src='';
   btnPrev.disabled = s<=0; btnNext.disabled = s>=spreads-1;
 }
-const NS=10, PW=606.11, PH=735.57, SW=PW/NS, BM=22;
-function buildFlip(side,url){
-  const root=document.createElement('div'); root.className='flip';
-  root.style.cssText='position:absolute;inset:0;transform-style:preserve-3d;transform-origin:'+(side==='r'?'0 50%':'100% 50%');
-  const strips=[]; let parent=root;
-  for(let i=0;i<NS;i++){
-    const d=document.createElement('div');
-    const col = side==='r' ? i : NS-1-i;
-    let rad='';
-    if(i===NS-1) rad = side==='r' ? '0 10.817px 29.207px 0' : '10.817px 0 0 36.779px';
-    d.style.cssText='position:absolute;top:0;height:'+PH+'px;width:'+(SW+.8)+'px;transform-style:preserve-3d;backface-visibility:hidden;'+
-      'transform-origin:'+(side==='r'?'0 50%':'100% 50%')+';background-image:url("'+url+'");background-size:'+PW+'px '+PH+'px;background-position:'+(-col*SW)+'px 0;'+
-      (rad?'border-radius:'+rad+';':'')+
-      'left:'+(i===0 ? (side==='r'?0:PW-SW-.8) : (side==='r'?SW:-SW))+'px';
-    parent.appendChild(d); strips.push(d); parent=d;
-  }
-  return {root,strips};
-}
-function setFlip(fl,side,th,bend){
-  const sg = side==='r' ? -1 : 1;
-  fl.root.style.transform='rotateY('+(sg*th)+'deg)';
-  fl.strips.forEach((d,i)=>{
-    const tot = th + bend*i/(NS-1);
-    d.style.transform = i? 'rotateY('+(sg*bend/(NS-1))+'deg)' : 'none';
-    const sh = Math.sin(Math.min(Math.max(tot,0),90)*Math.PI/180);
-    d.style.filter = 'brightness('+(1-.16*sh*(.55+.45*i/(NS-1)))+')';
-  });
-}
-// fase 1 = la hoja se levanta (borde adelantado) · fase 2 = la hoja baja (borde rezagado)
-function runFlip(side,leaf,url,phase){
-  return new Promise(res=>{
-    const slot=leaf.parentNode, fl=buildFlip(side,url);
-    slot.appendChild(fl.root); leaf.style.visibility='hidden';
-    const D = phase===1 ? 230 : 270, t0=performance.now();
-    (function step(now){
-      const t=Math.min(1,(now-t0)/D);
-      const e = phase===1 ? Math.pow(t,1.7) : 1-Math.pow(1-t,2.2);
-      const th = phase===1 ? 90*e : 90*(1-e);
-      const bend = (phase===1?1:-1)*BM*Math.sin(Math.PI*t);
-      setFlip(fl,side,th,bend);
-      if(t<1) requestAnimationFrame(step);
-      else { fl.root.remove(); res(); }
-    })(t0);
-  });
-}
+function anim(el,frames,opts){return el.animate(frames,Object.assign({fill:'both'},opts)).finished}
 async function turn(dir){
   const t=sp+dir; if(busy||t<0||t>=spreads) return; busy=true;
+  const D=420;
   if(dir>0){
-    Lunder.src=src(2*sp); Runder.src=src(2*t+1);
-    await runFlip('r',Rleaf,src(2*sp+1),1);
-    Rleaf.src=src(2*t+1); Rleaf.style.visibility='';
-    await runFlip('l',Lleaf,src(2*t),2);
-    Lleaf.src=src(2*t); Lleaf.style.visibility='';
+    Runder.src=src(2*t+1);
+    await anim(Rleaf,[{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-92deg)',filter:'brightness(.7)'}],{duration:D,easing:'cubic-bezier(.5,0,.8,.6)'});
+    Rleaf.src=src(2*t+1); Rleaf.getAnimations().forEach(a=>a.cancel());
+    Lleaf.src=src(2*t);
+    await anim(Lleaf,[{transform:'rotateY(92deg)',filter:'brightness(.7)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:D,easing:'cubic-bezier(.2,.4,.5,1)'});
+    Lleaf.getAnimations().forEach(a=>a.cancel());
   }else{
-    Lunder.src=src(2*t); Runder.src=src(2*sp+1);
-    await runFlip('l',Lleaf,src(2*sp),1);
-    Lleaf.src=src(2*t); Lleaf.style.visibility='';
-    await runFlip('r',Rleaf,src(2*t+1),2);
-    Rleaf.src=src(2*t+1); Rleaf.style.visibility='';
+    Lunder.src=src(2*t);
+    await anim(Lleaf,[{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(92deg)',filter:'brightness(.7)'}],{duration:D,easing:'cubic-bezier(.5,0,.8,.6)'});
+    Lleaf.src=src(2*t); Lleaf.getAnimations().forEach(a=>a.cancel());
+    Rleaf.src=src(2*t+1);
+    await anim(Rleaf,[{transform:'rotateY(-92deg)',filter:'brightness(.7)'},{transform:'rotateY(0)',filter:'brightness(1)'}],{duration:D,easing:'cubic-bezier(.2,.4,.5,1)'});
+    Rleaf.getAnimations().forEach(a=>a.cancel());
   }
   sp=t; setSpread(sp); busy=false;
 }
@@ -657,7 +634,7 @@ document.querySelectorAll('.ticket').forEach(t=>{
 /* ───────────── KPOP: llaveros con física ───────────── */
 const KP = ['flyer2','cronograma2','como-llegar2','convo-stands-2','planos-ig2','perfil','purinpott','illustration','2']
   .map(n=>'assets/img/kpop/'+n+'.webp');
-const KP_PITCH=517, KP_X0=44, KP_POOL=6, KP_N=KP.length;
+const KP_PITCH=517, KP_X0=-63, KP_POOL=7, KP_N=KP.length;
 const mod=(a,n)=>((a%n)+n)%n;
 const keysEl=p('keys'), kEls=[];
 for(let j=0;j<KP_POOL;j++){
@@ -674,7 +651,7 @@ const CARD=['card-green','card-blue','card-pink'];
 let kpPos=0, kpTarget=0, kpRaf=0, kpLast=0, snapT=0, kpOn=false;
 function kpAssign(){
   const base=Math.floor(kpPos/KP_PITCH);
-  for(let n=base-1;n<=base+4;n++){
+  for(let n=base-1;n<=base+5;n++){
     const o=kEls[mod(n,KP_POOL)];
     if(o.n!==n){
       o.n=n; const idx=mod(n,KP_N), c=idx%3;
@@ -696,14 +673,14 @@ function kpFrame(now){
   for(const o of kEls){
     if(o.n===undefined||o.n==='x') continue;
     // péndulo doble: cadena+aro (a1) y tarjeta (a2). El carril empuja con su aceleración y velocidad.
-    const push=(-accP*.00032 - kpV*.0005)*o.gain;
+    const push=(-accP*.00024 - kpV*.00038)*o.gain;
     const f1=-30*o.a1 - 2.2*o.w1 + push + Math.sin(t*1.3+o.ph)*.03;
     o.w1+=f1*dt; o.a1+=o.w1*dt;
     const f2=-46*o.a2 - 2.4*o.w2 + push*.8 - f1*.55;
     o.w2+=f2*dt; o.a2+=o.w2*dt;
     o.a1=Math.max(-.22,Math.min(.22,o.a1)); o.a2=Math.max(-.38,Math.min(.38,o.a2));
     o.el.style.transform='translate3d('+o.x.toFixed(2)+'px,0,0)';
-    o.el.style.visibility=(o.x<-468||o.x>1500)?'hidden':'';
+    o.el.style.visibility=(o.x<-500||o.x>1940)?'hidden':'';
     o.sw1.style.transform='rotate('+(o.a1*57.296).toFixed(3)+'deg)';
     o.sw2.style.transform='rotate('+(o.a2*57.296).toFixed(3)+'deg)';
   }
@@ -732,37 +709,50 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight') kpStep(1); else if(e.key==='ArrowLeft') kpStep(-1);
 });
 kpAssign();
-for(const o of kEls){ if(o.n!=='x'){ o.el.style.transform='translate3d('+o.x+'px,0,0)'; o.el.style.visibility=(o.x<-468||o.x>1500)?'hidden':''; } }
+for(const o of kEls){ if(o.n!=='x'){ o.el.style.transform='translate3d('+o.x+'px,0,0)'; o.el.style.visibility=(o.x<-500||o.x>1940)?'hidden':''; } }
 
-/* ───────────── KUMA: armario con slideshow ───────────── */
-const KM = ['feria-kuwa2','flyer-llavero','convo','kuma-stories'].map(n=>'assets/img/kuma/'+n+'.webp');
-const kmWin=p('kmWin'), kmImgs=KM.map(u=>{
-  let i;
+/* ───────────── KUMA: armarios en fila con celosía traslúcida ───────────── */
+const KM = ['feria-kuwa2','flyer-llavero','kuma-stories','convo'].map(n=>'assets/img/kuma/'+n+'.webp');
+const KM_PITCH=935, KM_N=KM.length;
+const kmScene=p('kmScene'), kmSlots=[];
+const LAT_ROWS=[0,109,224,336,448,561], LAT_COLS=[1,118,235,343,460];
+KM.forEach((u,i)=>{
+  const el=document.createElement('div'); el.className='km-slot nt';
+  let win;
   if(/kuma-stories/.test(u)){
-    // imagen vertical 9:16: se ve entera (contain) y se repite en mosaico en los espacios libres
-    i=document.createElement('div'); i.className='slide'; i.setAttribute('role','img'); i.setAttribute('aria-label','Feria Kuma stories');
-    const h=686.52, w=h*1080/1920;
-    i.style.cssText='background:url('+u+') center center/'+w+'px '+h+'px repeat;';
-  }else{ i=document.createElement('img'); i.src=u; i.alt='Feria Kuma flyer'; }
-  i.style.visibility='hidden'; kmWin.appendChild(i); return i;
+    // vertical 9:16: se ve entera y se repite en mosaico a los lados
+    const h=690.84, w=h*1080/1920;
+    win='<div class="slide" role="img" aria-label="Feria Kuma stories" style="background:url('+u+') center center/'+w+'px '+h+'px repeat"></div>';
+  } else win='<img src="'+u+'" alt="Feria Kuma flyer">';
+  el.innerHTML=
+    '<div class="km-pan" style="left:1px;top:291.62px;width:150.27px;height:462.38px"></div>'+
+    '<div class="km-pan" style="left:737px;top:291.62px;width:150.27px;height:462.38px"></div>'+
+    '<div class="km-pan" style="left:9px;top:143px;width:874px;height:137.22px"></div>'+
+    '<div class="km-win">'+win+'</div>'+
+    '<img class="km-art" src="assets/ui/kuma-cabinet.png" alt="">'+
+    '<div class="km-lat">'+LAT_ROWS.map(y=>LAT_COLS.map(x=>'<i style="left:'+x+'px;top:'+y+'px"></i>').join('')).join('')+'</div>';
+  kmScene.appendChild(el);
+  kmSlots.push({el,lat:el.querySelector('.km-lat'),p:((i+2)%KM_N)-2});
 });
-let km=0, kmBusy=false, kmQueue=0;
-kmImgs[0].style.visibility='inherit';
-const KM_SHIFT=585;
-async function kmGo(dir){
+function kmPlace(sl,anim){
+  if(!anim){ sl.el.classList.add('nt'); }
+  sl.el.style.transform='translateX('+(sl.p*KM_PITCH)+'px)';
+  sl.lat.classList.toggle('clear',sl.p===0);
+  sl.el.setAttribute('aria-hidden',sl.p===0?'false':'true');
+  if(!anim){ void sl.el.offsetWidth; sl.el.classList.remove('nt'); }
+}
+kmSlots.forEach(sl=>{ kmPlace(sl,false); });
+let kmBusy=false, kmQueue=0;
+function kmGo(dir){
   if(kmBusy){ kmQueue=dir; return; }
   kmBusy=true;
-  const from=kmImgs[km], n=mod(km+dir,KM.length), to=kmImgs[n];
-  to.style.visibility='inherit'; to.style.transform='translateX('+(dir*KM_SHIFT)+'px)';
-  const opt={duration:420,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'};
-  await Promise.all([
-    from.animate([{transform:'translateX(0)'},{transform:'translateX('+(-dir*KM_SHIFT)+'px)'}],opt).finished,
-    to.animate([{transform:'translateX('+(dir*KM_SHIFT)+'px)'},{transform:'translateX(0)'}],opt).finished
-  ]);
-  from.getAnimations().forEach(a=>a.cancel()); to.getAnimations().forEach(a=>a.cancel());
-  from.style.visibility='hidden'; from.style.transform=''; to.style.transform='';
-  km=n; kmBusy=false;
-  if(kmQueue){ const q=kmQueue; kmQueue=0; kmGo(q); }
+  if(dir>0) kmSlots.forEach(sl=>{ if(sl.p===-2){ sl.p=2; kmPlace(sl,false); } });
+  kmSlots.forEach(sl=>{ sl.p-=dir; kmPlace(sl,true); });
+  setTimeout(()=>{
+    if(dir<0) kmSlots.forEach(sl=>{ if(sl.p===2){ sl.p=-2; kmPlace(sl,false); } });
+    kmBusy=false;
+    if(kmQueue){ const q=kmQueue; kmQueue=0; kmGo(q); }
+  },640);
 }
 p('kmNext').addEventListener('click',()=>kmGo(1));
 p('kmPrev').addEventListener('click',()=>kmGo(-1));
