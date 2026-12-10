@@ -15,6 +15,7 @@
   --ease:cubic-bezier(.65,0,.35,1);
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:#cdeefa;
   font-family:"Alte Haas Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;
   -webkit-font-smoothing:antialiased}
@@ -62,15 +63,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-title b{display:block;font-weight:700;font-size:132.606px;letter-spacing:-4.5998px}
 .hero-title span{display:block;font-size:76.663px;letter-spacing:-4.5998px}
 
-.phone{position:absolute;left:1273px;top:19px;width:647px;height:1061px;max-width:none;pointer-events:none}
+.phone{position:absolute;left:1273px;top:19px;width:647px;height:1061px;max-width:none;min-width:647px;min-height:1061px;object-fit:fill;pointer-events:none}
 .menu{position:absolute;left:1397px;top:177px;width:370.407px;height:603.112px;color:var(--ink);transform:rotate(1.83deg)}
+.menu-in{position:absolute;left:0;top:0;width:1481.628px;height:2412.448px;transform:scale(.25);transform-origin:0 0}
 .menu h2{position:absolute;left:0;top:0;margin:0;line-height:1;font-weight:700}
-.menu h2 .l1{display:block;font-size:81.238px;letter-spacing:-4.8743px;line-height:1}
-.menu h2 .l2{display:block;font-size:54.515px;letter-spacing:-4.8743px;line-height:1}
-.menu p.intro{position:absolute;left:0;top:165.3px;margin:0;width:370.407px;font-size:28.861px;letter-spacing:-1.7317px;line-height:1;white-space:pre-wrap}
-.menu .links{position:absolute;left:0;top:0;width:370px}
-.menu .links a{position:absolute;left:0;display:block;height:69px;width:370px;
-  font-size:58.791px;font-weight:700;letter-spacing:-3.5274px;line-height:1;color:var(--ink);
+.menu h2 .l1{display:block;font-size:324.952px;letter-spacing:-19.4972px;line-height:1}
+.menu h2 .l2{display:block;font-size:218.06px;letter-spacing:-19.4972px;line-height:1}
+.menu p.intro{position:absolute;left:0;top:661.2px;margin:0;width:1481.63px;font-size:115.444px;letter-spacing:-6.9268px;line-height:1;white-space:pre-wrap}
+.menu .links{position:absolute;left:0;top:0;width:1480px}
+.menu .links a{position:absolute;left:0;display:block;height:276px;width:1480px;
+  font-size:235.164px;font-weight:700;letter-spacing:-14.1096px;line-height:1;color:var(--ink);
   transition:color .35s ease;cursor:pointer;outline:none}
 .menu .links a span{display:inline-block}
 .menu .links a.hot{color:var(--paper)}
@@ -170,7 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .key .abs-img{position:absolute;max-width:none;pointer-events:none}
 .key .inner{position:absolute;left:16.24px;top:385.79px;width:455.52px;height:533.3px;border-radius:37.6px;
   background:var(--cc);box-shadow:3px 5px 7px var(--cs),inset 3px 4px 4px rgba(255,255,255,.9),inset -3px -5px 6px var(--ci)}
-.key .photo{position:absolute;left:40.6px;top:404.59px;width:407.7px;height:494.79px;border-radius:37.6px;overflow:hidden;background:#eee}
+.key .photo{pointer-events:auto;cursor:zoom-in;position:absolute;left:40.6px;top:404.59px;width:407.7px;height:494.79px;border-radius:37.6px;overflow:hidden;background:#eee}
 .key .photo img{width:100%;height:100%;object-fit:cover}
 .key .photo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1.7px 4.3px 3.4px var(--ci)}
 .key.c0{--cc:#d9faad;--cs:rgba(87,156,73,.25);--ci:#a2df81}
@@ -184,7 +186,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .kp-arrow.r:hover,.kp-arrow.r:focus-visible{transform:translateX(6px)}
 
 /* ── Feria Kuma: armarios en fila (1920×1080) ── */
-#p-kuma .bg{background:linear-gradient(180deg,#dfd1a3,#d7c58b)}
+#p-kuma .bg{background:#dfd1a3}
 .km-scene{position:absolute;left:0;top:0;width:1920px;height:1080px}
 .km-slot{position:absolute;left:368px;top:0;width:884px;height:1080px;will-change:transform;
   transition:transform .62s cubic-bezier(.72,0,.18,1)}
@@ -216,11 +218,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (prefers-reduced-motion:reduce){
   .ticket,.back,.curl,.sel-wrap,.page{transition-duration:.01s!important}
 }
+
+/* ───── Visor de imágenes ───── */
+#lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(14,9,6,.55);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s;cursor:zoom-out}
+#lb.on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+#lb .box{position:relative;display:block;max-width:90vw;max-height:90vh;cursor:default;
+  transform:scale(.96);transition:transform .35s var(--ease)}
+#lb.on .box{transform:none}
+#lb img{display:block;max-width:90vw;max-height:90vh;width:auto;height:auto;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+#lb .x{position:absolute;right:12px;top:10px;width:34px;height:34px;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+#lb .x::before,#lb .x::after{content:"";position:absolute;left:5px;top:15px;width:24px;height:3px;border-radius:2px;background:currentColor}
+#lb .x::before{transform:rotate(45deg)}#lb .x::after{transform:rotate(-45deg)}
+.zin{cursor:zoom-in}
 </style>
 </head>
 <body>
 
 <!-- ═════════════ HOME (Hero) ═════════════ -->
+<div id="lb" aria-hidden="true"><div class="box"><img alt=""><button class="x" aria-label="Close"></button></div></div>
+
 <section class="page" id="p-home" aria-label="Home">
   <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/hero-fondo.webp)"></div><div class="hue"></div></div>
   <div class="stage" data-w="1920" data-h="1080">
@@ -237,17 +255,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
     <img class="phone" src="assets/ui/phone.png" alt="">
     <div class="sel-wrap" id="sel"><div class="sel"></div></div>
-    <div class="menu">
+    <div class="menu"><div class="menu-in">
       <h2><span class="l1">Welcome</span><span class="l2">to my portfolio</span></h2>
       <p class="intro">Hi, I’m Magalí. I’m a Junior Graphic Designer and Senior Illustrator.
 Here are some projects I’ve worked on:</p>
       <nav class="links" id="menu" aria-label="Projects">
-        <a href="#events"        style="top:333.9px"><span>Events</span></a>
-        <a href="#brands"        style="top:401.7px"><span>Brands</span></a>
-        <a href="#posters"       style="top:469.5px"><span>Posters</span></a>
-        <a href="#illustrations" style="top:537.3px"><span>Illustrations</span></a>
+        <a href="#events"        style="top:1335.6px"><span>Events</span></a>
+        <a href="#brands"        style="top:1606.8px"><span>Brands</span></a>
+        <a href="#posters"       style="top:1878px"><span>Posters</span></a>
+        <a href="#illustrations" style="top:2149.2px"><span>Illustrations</span></a>
       </nav>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -349,12 +367,14 @@ Here are some projects I’ve worked on:</p>
   <div class="bg"></div>
   <div class="stage" data-w="1920" data-h="1080">
     <div class="abs" style="left:-3000px;width:7940px;top:754px;height:262px;background:#301b0c"></div>
+    <div class="abs" style="left:-3000px;width:7940px;top:-3000px;height:3000px;background:#dfd1a3"></div>
     <div class="km-scene" id="kmScene"></div>
-    <div class="abs" style="left:-3000px;width:7940px;top:992px;height:300px;background:#301b0c"></div>
+    <div class="abs" style="left:-3000px;width:7940px;top:992px;height:3000px;background:#301b0c"></div>
     <button class="km-arrow l" id="kmPrev" aria-label="Previous image"><img src="assets/ui/kuma-arrow-l.png" alt=""></button>
     <button class="km-arrow r" id="kmNext" aria-label="Next image"><img src="assets/ui/kuma-arrow-r.png" alt=""></button>
-    <div class="abs" style="left:0;top:0;width:1936px;height:642px;mix-blend-mode:multiply;background:linear-gradient(to top,rgba(255,255,255,0) 50%,rgba(246,217,136,.71) 100%);pointer-events:none"></div>
-    <div class="abs" style="left:1274.8px;top:-200px;width:398px;height:1500px;mix-blend-mode:multiply;background:#d64933;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none"></div>
+    <div class="abs" style="left:-3000px;top:0;width:7940px;height:642px;mix-blend-mode:multiply;background:linear-gradient(to top,rgba(255,255,255,0) 50%,rgba(246,217,136,.71) 100%);pointer-events:none"></div>
+    <div class="abs" style="left:-3000px;top:-3000px;width:7940px;height:3000px;mix-blend-mode:multiply;background:rgba(246,217,136,.71);pointer-events:none"></div>
+    <div class="abs" style="left:1274.8px;top:-3000px;width:398px;height:7000px;mix-blend-mode:multiply;background:#d64933;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none"></div>
     <div class="title-box" id="kmTitle" style="left:1333.8px;top:108px;width:383.63px;height:262.14px">
       <h1 style="margin:0;width:380.86px;height:260.79px;text-align:left;color:var(--paper);font-weight:700;letter-spacing:-7.6812px;white-space:nowrap;transform:rotate(-.21deg) skewX(.4deg)"><span style="display:block;font-size:128.02px;line-height:.8;letter-spacing:-7.6812px">Feria</span><span style="display:block;font-size:105px;line-height:.8;letter-spacing:-7.6812px">Kuma</span></h1>
     </div>
@@ -431,6 +451,13 @@ function route(){
   current = r.page;
 }
 window.addEventListener('hashchange',route);
+
+/* ───────────── Visor de imágenes ───────────── */
+const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+function openLB(u){ if(!u) return; lbImg.src=u; lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); }
+function closeLB(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); }
+lb.addEventListener('click',e=>{ if(e.target===lb||e.target.closest('.x')) closeLB(); });
+addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') closeLB(); e.stopPropagation(); e.preventDefault(); },true);
 
 /* ───────────── Escala del lienzo de Figma a la ventana ───────────── */
 function fit(){
@@ -576,8 +603,14 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight') turn(1); else if(e.key==='ArrowLeft') turn(-1);
 });
 // clic en la mitad de una página también pasa de página
-Rleaf.addEventListener('click',()=>turn(1));
-Lleaf.addEventListener('click',()=>turn(-1));
+// 1 clic pasa la página · 2 clics seguidos sobre la misma página la abren en el visor
+let ct=0, cside='';
+function leafClick(side,leaf){
+  if(ct && cside===side){ clearTimeout(ct); ct=0; if(!/^data:/.test(leaf.src)) openLB(leaf.currentSrc||leaf.src); return; }
+  cside=side; ct=setTimeout(()=>{ ct=0; turn(side==='R'?1:-1); },250);
+}
+Rleaf.addEventListener('click',()=>leafClick('R',Rleaf));
+Lleaf.addEventListener('click',()=>leafClick('L',Lleaf));
 Rleaf.style.cursor=Lleaf.style.cursor='pointer';
 setSpread(0);
 
@@ -700,7 +733,13 @@ pages.kpop.addEventListener('wheel',e=>{
   clearTimeout(snapT); snapT=setTimeout(kpSnap,140);
 },{passive:false});
 let drag=null;
-pages.kpop.addEventListener('pointerdown',e=>{ if(e.target.closest('button,a')) return; drag={x:e.clientX,t:kpTarget}; });
+let kpDownX=0;
+pages.kpop.addEventListener('pointerdown',e=>{ kpDownX=e.clientX; if(e.target.closest('button,a')) return; drag={x:e.clientX,t:kpTarget}; });
+keysEl.addEventListener('click',e=>{
+  const ph=e.target.closest('.photo'); if(!ph||Math.abs(e.clientX-kpDownX)>6) return;
+  const im=ph.querySelector('img'); if(im) openLB(im.getAttribute('src'));
+});
+keysEl.addEventListener('pointerover',e=>{ const ph=e.target.closest('.photo'); if(ph) ph.classList.add('zin'); });
 addEventListener('pointermove',e=>{ if(!drag) return; const z=parseFloat(pages.kpop.querySelector('.stage').style.zoom)||1; kpTarget=drag.t-(e.clientX-drag.x)/z; kpKick(); });
 addEventListener('pointerup',()=>{ if(drag){ drag=null; kpSnap(); } });
 addEventListener('keydown',e=>{
@@ -753,6 +792,12 @@ function kmGo(dir){
     if(kmQueue){ const q=kmQueue; kmQueue=0; kmGo(q); }
   },640);
 }
+kmScene.addEventListener('click',e=>{
+  const w=e.target.closest('.km-win'); if(!w) return;
+  const i=kmSlots.findIndex(sl=>sl.el.contains(w)); if(i<0||kmSlots[i].p!==0) return;
+  openLB(KM[i]);
+});
+kmSlots.forEach(sl=>sl.el.querySelector('.km-win').classList.add('zin'));
 p('kmNext').addEventListener('click',()=>kmGo(1));
 p('kmPrev').addEventListener('click',()=>kmGo(-1));
 addEventListener('keydown',e=>{
