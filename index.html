@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-title b{display:block;font-weight:700;font-size:132.606px;letter-spacing:-4.5998px}
 .hero-title span{display:block;font-size:76.663px;letter-spacing:-4.5998px}
 
-.phone{position:absolute;left:1273px;top:19px;width:647px;height:1061px;max-width:none;min-width:647px;min-height:1061px;object-fit:fill;pointer-events:none}
+.phone{position:absolute;left:1296px;top:19px;width:567px;height:1776px;max-width:none;min-width:567px;min-height:1776px;object-fit:fill;pointer-events:none}
 .menu{position:absolute;left:1397px;top:177px;width:370.407px;height:603.112px;color:var(--ink);transform:rotate(1.83deg)}
 .menu-in{position:absolute;left:0;top:0;width:1481.628px;height:2412.448px;transform:scale(.25);transform-origin:0 0}
 .menu h2{position:absolute;left:0;top:0;margin:0;line-height:1;font-weight:700}
@@ -96,9 +96,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   border-radius:11.758px;transform:rotate(1.83deg) skewX(.42deg)}
 
 /* ───── EVENTS ───── */
+#p-events .bg .img{background-image:url(assets/ui/events-fondo2.webp)}
+#p-events .bg .cp{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.54));mix-blend-mode:hard-light}
+body.m #p-events .bg .img{background-image:url(assets/ui/events-fondo.webp)}
+body.m #p-events .bg .cp{display:none}
+.ev-big{position:absolute;left:71.5px;width:1777.5px;height:339px;margin:0;text-align:center;color:#fff;font-weight:700;font-size:439.73px;letter-spacing:-17.589px;line-height:.77;white-space:nowrap;pointer-events:none}
 #p-events .bg .grad{background:linear-gradient(180deg,#ffeae5,#98e8ff)}
 .pop{position:absolute;left:-3000px;width:7440px;top:385px;height:3000px;background:var(--teal);mix-blend-mode:multiply;pointer-events:none}
-.ticket{position:absolute;zoom:1.07322;top:45.66px;width:432.716px;height:915px;display:block;outline:none;
+.ticket{position:absolute;zoom:.9049;top:139.2px;width:432.716px;height:915px;display:block;outline:none;
   transition:transform .45s var(--ease),filter .45s ease;filter:drop-shadow(0 6px 10px rgba(5,40,60,.28))}
 .ticket:hover,.ticket:focus-visible{transform:translateY(-14px) rotate(-.6deg);filter:drop-shadow(0 22px 22px rgba(5,40,60,.38))}
 .ticket>*{position:absolute}
@@ -115,7 +120,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ticket .name,.ticket .date{white-space:nowrap;font-weight:700;line-height:normal;margin:0}
 .ticket .dash{width:340.436px;height:3px;
   background:repeating-linear-gradient(90deg,var(--dc,#f7ebe8) 0 22px,transparent 22px 36px)}
-.t-a{left:116.47px}.t-k{left:679.2px}.t-u{left:1241.9px}
+.t-a{left:283px}.t-k{left:845.7px}.t-u{left:1408.5px}
 .back{position:absolute;display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:700;letter-spacing:-.6px;
   color:var(--paper);padding:8px 16px 8px 12px;border-radius:999px;line-height:1;
   transition:background .3s ease,color .3s ease,transform .3s ease}
@@ -288,6 +293,7 @@ body.m .stage{display:none!important}
 body.m .mstage{display:block}
 .mstage .mi{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .mstage .abs-img,.mstage img{max-width:none}
+.m-hd>*{z-index:10}
 .m-hd .bar{transform:rotate(1.83deg) skewX(.42deg)}
 .m-title{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none;left:31.7px;top:27px;width:376.6px;height:72.65px}
 .m-title h1{margin:0;color:var(--paper);font-weight:700;line-height:1;white-space:nowrap;text-align:center;transform:rotate(1.83deg) skewX(.4deg)}
@@ -325,6 +331,14 @@ body.m .mstage{display:block}
 .mstage .bitem{animation:bfloat var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
 .m-paper{position:absolute;left:-92px;top:738px;width:240px;height:250px;background:#fffcf0;transform:rotate(8.09deg);box-shadow:0 4px 9px 7px rgba(0,0,0,.25)}
 .m-cpanel{position:absolute;left:-500px;top:197px;width:1500px;height:470px;background:#fff4cd;box-shadow:0 2px 4px 2px rgba(0,0,0,.25)}
+
+.lang-t{position:absolute;z-index:8;display:flex;box-sizing:border-box;border:3px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden;transform:rotate(1.83deg);transform-origin:50% 50%;pointer-events:auto}
+.lang-t i{position:absolute;left:0;top:0;width:50%;height:100%;background:var(--ink);border-radius:999px;transition:transform .38s var(--ease)}
+.lang-t[data-l=es] i{transform:translateX(100%)}
+.lang-t button{position:relative;flex:1;border:0;background:none;padding:0;margin:0;font:inherit;font-size:36px;line-height:1;letter-spacing:-2px;color:var(--ink);cursor:pointer;transition:color .38s var(--ease);-webkit-tap-highlight-color:transparent}
+.lang-t[data-l=en] button[data-l=en],.lang-t[data-l=es] button[data-l=es]{color:var(--paper)}
+.mstage .lang-t{z-index:9}.mstage .lang-t button{font-size:29px;letter-spacing:-1.6px}
+.rc .wcard .wchrome,.rc .wcard .wslot{zoom:.7454}
 </style>
 </head>
 <body>
@@ -343,20 +357,21 @@ body.m .mstage{display:block}
     <div class="bar-wrap mult" style="left:-2066.6px;top:56.63px;width:6000px;height:311.821px"><div class="bar" style="width:5995px;height:244.918px"></div></div>
 
     <div class="title-box" style="left:59.0px;top:68px;width:879.952px;height:260.572px">
-      <h1 class="hero-title" style="transform:rotate(1.82deg) skewX(.4deg)"><b>Magalí Lucente</b><span>Junior Designer</span></h1>
+      <h1 class="hero-title" style="transform:rotate(1.82deg) skewX(.4deg)"><b>Magalí Lucente</b><span data-i="junior">Junior Designer</span></h1>
     </div>
 
-    <img class="phone" src="assets/ui/phone.png" alt="">
+    <img class="phone" src="assets/ui/phone-full.png" alt="">
+    <div class="lang-t" data-l="en" style="left:1000px;top:188px;width:260px;height:58px"><i></i><button type="button" data-l="en">English</button><button type="button" data-l="es">Español</button></div>
     <div class="sel-wrap" id="sel"><div class="sel"></div></div>
     <div class="menu"><div class="menu-in">
       <h2><span class="l1">Welcome</span><span class="l2">to my portfolio</span></h2>
-      <p class="intro">Hi, I’m Magalí. I’m a Junior Graphic Designer and Senior Illustrator.
+      <p class="intro" data-i="intro">Hi, I’m Magalí. I’m a Junior Graphic Designer and Senior Illustrator.
 Here are some projects I’ve worked on:</p>
       <nav class="links" id="menu" aria-label="Projects">
-        <a href="#events"        style="top:1335.6px"><span>Events</span></a>
-        <a href="#brands"        style="top:1606.8px"><span>Brands</span></a>
+        <a href="#events"        style="top:1335.6px"><span data-i="events">Events</span></a>
+        <a href="#brands"        style="top:1606.8px"><span data-i="brands">Brands</span></a>
         <a href="#posters"       style="top:1878px"><span>Posters</span></a>
-        <a href="#illustrations" style="top:2149.2px"><span>Illustrations</span></a>
+        <a href="#illustrations" style="top:2149.2px"><span data-i="illustrations">Illustrations</span></a>
       </nav>
     </div></div>
   </div>
@@ -364,9 +379,11 @@ Here are some projects I’ve worked on:</p>
 
 <!-- ═════════════ EVENTS ═════════════ -->
 <section class="page" id="p-events" aria-label="Events" aria-hidden="true">
-  <div class="bg"><div class="grad"></div><div class="img" style="background-image:url(assets/ui/events-fondo.webp)"></div><div class="hue"></div></div>
+  <div class="bg"><div class="grad"></div><div class="img"></div><div class="hue"></div><div class="cp"></div></div>
   <div class="stage" data-w="1920" data-h="1080">
-    <div class="pop"></div>
+    <p class="ev-big" style="top:19.5px;opacity:.4">EVENTS</p>
+    <p class="ev-big" style="top:370px;opacity:.7">EVENTS</p>
+    <p class="ev-big" style="top:720.5px">EVENTS</p>
 
     <a class="ticket t-a" href="#feria-aesthetic" aria-label="Feria Aesthetic, 2026 ABR-DEC">
       <img class="tbg" src="assets/ui/ticket-pink.png" alt="">
@@ -387,7 +404,7 @@ Here are some projects I’ve worked on:</p>
       <div class="dash" style="left:48.85px;top:687.42px"></div>
       <div class="stub" style="left:19.69px;top:723.22px"></div>
       <div class="code" style="left:37.33px;top:743.49px;width:355.27px;height:81.9px"><img src="assets/ui/barcode-k.png" alt=""></div>
-      <p class="date" style="left:36.89px;top:837.4px;font-size:34.917px;color:#50d6f6">2026 SEPTEMBER</p>
+      <p class="date" style="left:36.89px;top:837.4px;font-size:34.917px;color:#50d6f6" data-i="d_kpop">2026 SEPTEMBER</p>
     </a>
 
     <a class="ticket t-u" href="#feria-kuma" aria-label="Feria Kuma, 2027 March">
@@ -398,10 +415,10 @@ Here are some projects I’ve worked on:</p>
       <div class="dash" style="left:38.85px;top:687.32px;--dc:#ede48f"></div>
       <div class="stub" style="left:19.69px;top:725.22px;background:#ede48f"></div>
       <div class="code" style="left:37.66px;top:737.57px;width:350.11px;height:92.96px"><img src="assets/ui/barcode-u.png" alt=""></div>
-      <p class="date" style="left:37.21px;top:835.2px;font-size:34.917px;color:#ce2707">2027 MARCH</p>
+      <p class="date" style="left:37.21px;top:835.2px;font-size:34.917px;color:#ce2707" data-i="d_kuma">2027 MARCH</p>
     </a>
 
-    <a class="ret" href="#home" aria-label="Back to Home" style="left:23px;top:1016px"><img src="assets/ui/return.png" alt=""></a>
+    <a class="ret" href="#home" aria-label="Back to Home" style="left:27px;top:1016px"><img src="assets/ui/return.png" alt=""></a>
   </div>
 </section>
 
@@ -432,7 +449,7 @@ Here are some projects I’ve worked on:</p>
       <h1 style="margin:0;width:766.9px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">Here There Totes</h1>
     </div>
     <div class="title-box" style="left:1081px;top:133px;width:655.42px;height:148.07px">
-      <p class="about" style="transform:rotate(1.83deg)">Vibrant social media posts for a fashion brand inspired by music, retro, and grunge aesthetics. With a bold color palette and striking design, these visuals deliver a loud presence that perfectly captures the brand’s edgy, nostalgic vibe.</p>
+      <p class="about" data-i="totes" style="transform:rotate(1.83deg)">Vibrant social media posts for a fashion brand inspired by music, retro, and grunge aesthetics. With a bold color palette and striking design, these visuals deliver a loud presence that perfectly captures the brand’s edgy, nostalgic vibe.</p>
     </div>
     <div class="abs" style="left:0;top:0;width:1944px;height:1296px;mix-blend-mode:darken;opacity:.59;pointer-events:none;background:url(assets/ui/tote-canvas.webp) center/cover"></div>
     <button class="kp-arrow l" id="ttPrev" aria-label="Previous" style="left:51px;top:334px"><img src="assets/ui/arrow-left-w.png" alt=""></button>
@@ -444,7 +461,7 @@ Here are some projects I’ve worked on:</p>
 <!-- ═════════════ MARATONA RUN CLUB ═════════════ -->
 <section class="page" id="p-run" aria-label="Maratona Run Club" aria-hidden="true">
   <div class="bg"><div class="img" style="background-image:url(assets/ui/run-fondo.webp)"></div><div class="cb"></div></div>
-  <div class="stage" data-w="1920" data-h="1080">
+  <div class="stage" data-w="1920" data-h="1080" data-top="1">
     <div class="lane" style="left:30.5px"></div>
     <div class="lane" style="left:1258.5px"></div>
     <div class="rc" id="rc0" style="left:72.42px;width:531.58px"></div>
@@ -456,7 +473,7 @@ Here are some projects I’ve worked on:</p>
       <h1 style="margin:0;width:911.2px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">Maratona Run Club</h1>
     </div>
     <div class="title-box" style="left:1081px;top:141px;width:655.42px;height:148.07px">
-      <p class="about" style="transform:rotate(1.83deg)">Visual identity developed for Maratona Run, a brand redefining fitness learning through a disruptive approach inspired by vibrant 80s cosmic aesthetics, blending retro-futuristic design elements to create a distinctive and engaging brand presence.</p>
+      <p class="about" data-i="run" style="transform:rotate(1.83deg)">Visual identity developed for Maratona Run, a brand redefining fitness learning through a disruptive approach inspired by vibrant 80s cosmic aesthetics, blending retro-futuristic design elements to create a distinctive and engaging brand presence.</p>
     </div>
     <img class="scrollhint" src="assets/ui/arrow-right-w.png" alt="" style="left:1798px;top:1009px">
     <a class="ret" href="#brands" aria-label="Back to Brands" style="left:36px;top:64px"><img src="assets/ui/return.png" alt=""></a>
@@ -466,17 +483,18 @@ Here are some projects I’ve worked on:</p>
 
 <section class="page" id="p-posters" aria-label="Posters" aria-hidden="true">
   <div class="bg"><div class="img" style="background-image:url(assets/ui/posters-fondo.webp)"></div><div class="pop"></div><div class="hue"></div></div>
-  <div class="stage" data-w="1920" data-h="1080">
-    <div class="rc" id="pc0" style="left:39px;width:570px"></div>
-    <div class="rc" id="pc1" style="left:675px;width:572px"></div>
-    <div class="rc" id="pc2" style="left:1311px;width:572px"></div>
+  <div class="stage" data-w="1920" data-h="1080" data-top="1">
+    <div class="rc" id="pc0" style="left:39px;width:416px"></div>
+    <div class="rc" id="pc1" style="left:503px;width:418px"></div>
+    <div class="rc" id="pc2" style="left:967.7px;width:418px"></div>
+    <div class="rc" id="pc3" style="left:1433px;width:418px"></div>
     <div class="bar-blur" style="left:-2078px;top:58px;width:6000px;height:235px;transform:rotate(1.83deg) skewX(.42deg)"></div>
     <div class="bar-wrap mult" style="left:-2078px;top:23px;width:6000px;height:302.118px"><div class="bar" style="width:5995px;height:230.175px;background:#d64933"></div></div>
     <div class="title-box" style="left:-52.0px;top:78px;width:770.96px;height:203.6px">
       <h1 style="margin:0;width:766.96px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">Posters</h1>
     </div>
     <div class="title-box" style="left:1324px;top:166px;width:578.9px;height:128px">
-      <p class="about" style="transform:rotate(1.83deg);width:575.9px;height:auto">A varied mix of different posters I've made, independent of any projects I've had.</p>
+      <p class="about" data-i="posters" style="transform:rotate(1.83deg);width:575.9px;height:auto">A varied mix of different posters I've made, independent of any projects I've had.</p>
     </div>
     <img class="scrollhint" src="assets/ui/arrow-right-w.png" alt="" style="left:1798px;top:1009px">
     <a class="ret" href="#home" aria-label="Back to Home" style="left:36px;top:64px"><img src="assets/ui/return.png" alt=""></a>
@@ -485,17 +503,18 @@ Here are some projects I’ve worked on:</p>
 
 <section class="page" id="p-ills" aria-label="Illustrations" aria-hidden="true">
   <div class="bg"><div class="img" style="background-image:url(assets/ui/ills-fondo.webp)"></div><div class="pop"></div><div class="hue"></div></div>
-  <div class="stage" data-w="1920" data-h="1080">
-    <div class="rc" id="ic0" style="left:17px;width:615px"></div>
-    <div class="rc" id="ic1" style="left:653px;width:615px"></div>
-    <div class="rc" id="ic2" style="left:1289px;width:615px"></div>
+  <div class="stage" data-w="1920" data-h="1080" data-top="1">
+    <div class="rc" id="ic0" style="left:17px;width:458.4px"></div>
+    <div class="rc" id="ic1" style="left:491px;width:458.4px"></div>
+    <div class="rc" id="ic2" style="left:965px;width:458.4px"></div>
+    <div class="rc" id="ic3" style="left:1438.6px;width:458.4px"></div>
     <div class="bar-blur" style="left:-2078px;top:66px;width:6000px;height:235px;transform:rotate(1.83deg) skewX(.42deg)"></div>
     <div class="bar-wrap mult" style="left:-2078px;top:31px;width:6000px;height:302.118px"><div class="bar" style="width:5995px;height:230.175px;background:#d64933"></div></div>
     <div class="title-box" style="left:78.89999999999998px;top:95.7px;width:915.2px;height:208.2px">
       <h1 style="margin:0;width:911.2px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">Illustrations</h1>
     </div>
     <div class="title-box" style="left:1111px;top:162px;width:628px;height:90px">
-      <p class="about" style="transform:rotate(1.83deg);width:625px;height:auto">Illustrations mostly made with Clip Studio Paint, in varied art styles.<br>Click to zoom!</p>
+      <p class="about" data-i="ills" style="transform:rotate(1.83deg);width:625px;height:auto">Illustrations mostly made with Clip Studio Paint, in varied art styles.<br>Click to zoom!</p>
     </div>
     <img class="scrollhint" src="assets/ui/arrow-right-w.png" alt="" style="left:1798px;top:1009px">
     <a class="ret" href="#home" aria-label="Back to Home" style="left:36px;top:64px"><img src="assets/ui/return.png" alt=""></a>
@@ -516,7 +535,7 @@ Here are some projects I’ve worked on:</p>
       <h1 style="margin:0;width:911.2px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">Maratona Café Club</h1>
     </div>
     <div class="title-box" style="left:1081px;top:149px;width:655.42px;height:148.07px">
-      <p class="about" style="transform:rotate(1.83deg)">Social media posts and menu cards, including seasonal updates, crafted for a charming cafeteria in Buenos Aires, blending creativity with culinary culture to elevate dining experiences.</p>
+      <p class="about" data-i="cafe" style="transform:rotate(1.83deg)">Social media posts and menu cards, including seasonal updates, crafted for a charming cafeteria in Buenos Aires, blending creativity with culinary culture to elevate dining experiences.</p>
     </div>
     <img class="scrollhint" src="assets/ui/arrow-right-w.png" alt="" style="left:1842px;top:1008px">
     <a class="ret" href="#brands" aria-label="Back to Brands" style="left:36px;top:64px"><img src="assets/ui/return.png" alt=""></a>
@@ -534,7 +553,7 @@ Here are some projects I’ve worked on:</p>
       <h1 style="margin:0;width:673.13px;height:179.17px;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;transform:rotate(1.83deg) skewX(.4deg)">Feria Aesthetic</h1>
     </div>
     <div class="title-box" style="left:982px;top:61px;width:655.42px;height:148.07px">
-      <p class="about" style="transform:rotate(1.83deg)">Logo design and flyers crafted for Feria Aesthetic, a monthly fashion showcase across Buenos Aires that embraces a fresh thematic each edition while maintaining the brand’s distinctive alternative edge, keeping the commitment to innovative graphic solutions that capture evolving aesthetics without losing the core identity.</p>
+      <p class="about" data-i="aesthetic" style="transform:rotate(1.83deg)">Logo design and flyers crafted for Feria Aesthetic, a monthly fashion showcase across Buenos Aires that embraces a fresh thematic each edition while maintaining the brand’s distinctive alternative edge, keeping the commitment to innovative graphic solutions that capture evolving aesthetics without losing the core identity.</p>
     </div>
 
     <div class="rev" id="rev">
@@ -565,7 +584,7 @@ Here are some projects I’ve worked on:</p>
       <h1 style="margin:0;text-align:center;color:var(--paper);font-weight:700;font-size:102.057px;line-height:1;letter-spacing:-6.1234px;white-space:nowrap;transform:rotate(1.83deg) skewX(.4deg)">KPOP Station</h1>
     </div>
     <div class="title-box" id="kpDesc" style="left:1013.07px;top:105px;width:655.42px;height:148.07px">
-      <p class="about" style="width:655.42px;transform:rotate(1.83deg)">Vibrant flyers and a custom logo designed to capture the energetic and bubbly aesthetic of KPOP culture and dance fandom. This tailored visual identity showcases dynamic, culturally-inspired graphic design solutions that resonate with event audiences and elevate brand presence.</p>
+      <p class="about" data-i="kpop" style="width:655.42px;transform:rotate(1.83deg)">Vibrant flyers and a custom logo designed to capture the energetic and bubbly aesthetic of KPOP culture and dance fandom. This tailored visual identity showcases dynamic, culturally-inspired graphic design solutions that resonate with event audiences and elevate brand presence.</p>
     </div>
     <button class="kp-arrow l" id="kpPrev" aria-label="Previous"><img src="assets/ui/arrow-left-w.png" alt=""></button>
     <button class="kp-arrow r" id="kpNext" aria-label="Next"><img src="assets/ui/arrow-right-w.png" alt=""></button>
@@ -590,7 +609,7 @@ Here are some projects I’ve worked on:</p>
       <h1 style="margin:0;width:380.86px;height:260.79px;text-align:left;color:var(--paper);font-weight:700;letter-spacing:-7.6812px;white-space:nowrap;transform:rotate(-.21deg) skewX(.4deg)"><span style="display:block;font-size:128.02px;line-height:.8;letter-spacing:-7.6812px">Feria</span><span style="display:block;font-size:105px;line-height:.8;letter-spacing:-7.6812px">Kuma</span></h1>
     </div>
     <div class="title-box" id="kmDesc" style="left:1350.8px;top:331px;width:275.56px;height:585.58px;align-items:flex-start">
-      <p style="margin:0;width:273.46px;font-size:47px;line-height:1;letter-spacing:-3.29px;white-space:nowrap;color:var(--paper);transform:rotate(-.21deg)">Vibrant and<br>meticulously<br>crafted flyers<br>for Feria<br>Kuma, an<br>Asian-inspired<br>event that<br>perfectly<br>blends cultural<br>elegance with<br>modern design.</p>
+      <p data-i="kuma" style="margin:0;width:273.46px;font-size:47px;line-height:1;letter-spacing:-3.29px;white-space:nowrap;color:var(--paper);transform:rotate(-.21deg)">Vibrant and<br>meticulously<br>crafted flyers<br>for Feria<br>Kuma, an<br>Asian-inspired<br>event that<br>perfectly<br>blends cultural<br>elegance with<br>modern design.</p>
     </div>
     <a class="ret" href="#events" aria-label="Back to Events" style="left:39px;top:1016px"><img src="assets/ui/return.png" alt=""></a>
   </div>
@@ -671,6 +690,7 @@ function route(){
   document.title = (r.title ? r.title+' — ' : '') + 'Magalí Lucente — Junior Designer';
   current = r.page;
   mobileRoute(r.page);
+  tr(document);
 }
 window.addEventListener('hashchange',route);
 
@@ -688,10 +708,13 @@ function fit(){
     document.querySelectorAll('.mstage').forEach(m=>{ m.style.zoom=s; m.style.left=((vw-440*s)/2/s)+'px'; m.style.top=((vh-956*s)/2/s)+'px'; }); }
   document.querySelectorAll('.stage').forEach(st=>{
     const W=+st.dataset.w||1440, H=+st.dataset.h, s=Math.min(vw/W, vh/H);
+    const tt=st.dataset.top?0:Math.max(0,(vh-H*s)/2/s);
     st.style.width=W+'px';
     st.style.zoom=s;
     st.style.left=((vw-W*s)/2/s)+'px';
-    st.style.top=((vh-H*s)/2/s)+'px';
+    st.style.top=((vh-H*s)/2/s>0&&st.dataset.top?0:(vh-H*s)/2/s)+'px';
+    st._vis={top:-tt,bottom:vh/s-tt};
+    if(st.parentElement.id==='p-home'&&typeof heroCover==='function') heroCover(tt,Math.max(0,(vw-W*s)/2/s));
   });
 }
 window.addEventListener('resize',fit);
@@ -701,7 +724,7 @@ window.addEventListener('resize',fit);
    banco (window.PORTFOLIO_IMAGES), así que cualquier proyecto nuevo del
    manifiesto aparece solo. */
 const bank = Object.values(window.PORTFOLIO_IMAGES||{}).flat();
-const PITCH=371, N=8, SPAN=PITCH*N, MIN=-400;
+const PITCH=371; let N=8, SPAN=PITCH*N, MIN=-400;
 const SPEED = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 20; // px/seg (lento, para apreciar cada imagen)
 const COLS = [
   {el:document.querySelectorAll('.col')[0], dir:-1, start:-384},
@@ -727,15 +750,14 @@ function show(w,item){
   const swap=()=>{ const old=w.slotEl.querySelector('img'); w.slotEl.appendChild(img); requestAnimationFrame(()=>img.classList.add('on')); if(old) setTimeout(()=>old.remove(),1100); };
   (img.decode? img.decode().then(swap,swap) : (img.onload=swap));
 }
-COLS.forEach((c,ci)=>{
-  for(let i=0;i<N;i++){
-    const w=document.createElement('div'); w.className='win';
-    w.innerHTML='<img class="chrome" src="assets/ui/window.png" alt=""><div class="slot"></div>';
-    const slotEl=w.lastChild; c.el.appendChild(w);
-    const o={el:w,slotEl:slotEl,base:c.start+PITCH*i,dir:c.dir,y:0,item:null,col:ci};
-    wins.push(o);
-  }
-});
+function addWin(c,ci,i){
+  const w=document.createElement('div'); w.className='win';
+  w.innerHTML='<img class="chrome" src="assets/ui/window.png" alt=""><div class="slot"></div>';
+  const slotEl=w.lastChild; c.el.appendChild(w);
+  const o={el:w,slotEl:slotEl,base:c.start+PITCH*i,dir:c.dir,y:0,item:null,col:ci};
+  c.cnt=(c.cnt||0)+1; wins.push(o); return o;
+}
+COLS.forEach((c,ci)=>{ for(let i=0;i<N;i++) addWin(c,ci,i); });
 wins.forEach(w=>show(w,nextFromDeck(new Set(wins.map(x=>x.item)))));
 let off=0, last=0, raf=0, running=false;
 function place(first){
@@ -756,6 +778,21 @@ function tick(t){
 }
 function heroResume(){ if(running) return; running=true; last=performance.now(); raf=requestAnimationFrame(tick); }
 function heroPause(){ running=false; cancelAnimationFrame(raf); }
+/* cubre toda la ventana (pantallas altas o anchas) con más ventanas/columnas */
+let heroKey='';
+function heroCover(t,l){
+  const need=Math.max(8,Math.ceil((1080+2*t)/PITCH)+2), extra=l>0?Math.min(6,Math.ceil((l+20)/310.5)):0;
+  const key=need+'|'+extra; if(key===heroKey) return; heroKey=key;
+  const stage=pages.home.querySelector('.stage');
+  for(let j=1;j<=extra;j++){
+    if(COLS.some(c=>c.j===j)) continue;
+    const el=document.createElement('div'); el.className='col'; el.style.left=(39-310.5*j)+'px'; stage.insertBefore(el,stage.firstChild);
+    COLS.push({el,dir:j%2?1:-1,start:-384+((j*137)%371),j});
+  }
+  COLS.forEach((c,ci)=>{ while((c.cnt||0)<need){ const o=addWin(c,ci,c.cnt||0); show(o,nextFromDeck(new Set(wins.map(x=>x.item)))); } });
+  N=need; SPAN=PITCH*N; MIN=Math.min(-400,-t-PITCH);
+  place(true);
+}
 COLS.forEach(c=>{c.el.style.left=''});
 document.querySelectorAll('.col').forEach(el=>{el.style.left=el.dataset.x+'px'});
 place(true);
@@ -1124,19 +1161,20 @@ function makeColumns(defs, page, opts){
   const cols=defs.map(d=>{
     const items=d.items.map(it=>({src:it.src,h:Math.round(d.w*it.ar*100)/100}));
     const gap=d.gap, L=items.reduce((a,b)=>a+b.h+gap,0), maxH=Math.max(...items.map(i=>i.h));
-    const lo=-450-maxH, need=1080+900+2*maxH+gap, R=Math.max(1,Math.ceil(need/L)), LL=R*L;
+    const lo=-450-maxH, need=4600+2*maxH+gap, R=Math.max(1,Math.ceil(need/L)), LL=R*L;
     const els=[]; let y=d.start;
     for(let r=0;r<R;r++) items.forEach((it,i)=>{
       const el=document.createElement('div'); el.className=d.cls; el.style.height=it.h+'px';
       el.innerHTML=d.win?'<div class="wchrome"></div><div class="wslot"><img alt="" draggable="false" src="'+it.src+'"></div>':'<img alt="" draggable="false" src="'+it.src+'">'; d.host.appendChild(el);
       els.push({el,y0:d.start+ (items.slice(0,i).reduce((a,b)=>a+b.h+gap,0)) + r*L, h:it.h});
     });
-    return {d,els,L,LL,lo,o:0,t:0};
+    return {d,els,L,LL,lo,maxH,o:0,t:0};
   });
   let on=false, raf=0, last=0;
+  const vst=page.querySelector('.stage');
   function render(){
     for(const c of cols) for(const e of c.els){
-      const v=e.y0-c.o, y=((v-c.lo)%c.LL+c.LL)%c.LL+c.lo;
+      const lo=(vst&&vst._vis?vst._vis.top:0)-c.maxH-60, v=e.y0-c.o, y=((v-lo)%c.LL+c.LL)%c.LL+lo;
       e.el.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)';
     }
   }
@@ -1192,15 +1230,71 @@ const cafe=makeColumns([
 ],pages.cafe,{name:'cafe',cls:'ccard'});
 
 const posters=makeColumns([
-  {host:p('pc0'),w:570,start:180,gap:40,cls:'pcard',drift:9,factor:1,items:[{src:'assets/img/posters/she.webp',ar:1400/1034},{src:'assets/img/posters/picnic.webp',ar:1350/1080},{src:'assets/img/posters/herethere.webp',ar:906/1400}]},
-  {host:p('pc1'),w:572,start:282,gap:40,cls:'pcard',drift:-12,factor:1.22,items:[{src:'assets/img/posters/saul.webp',ar:1400/1050},{src:'assets/img/posters/pets.webp',ar:1400/906}]},
-  {host:p('pc2'),w:572,start:139,gap:40,cls:'pcard',drift:7,factor:0.8,items:[{src:'assets/img/posters/brooklyn.webp',ar:762/572},{src:'assets/img/posters/pilgrim.webp',ar:1400/885},{src:'assets/img/posters/prince.webp',ar:1400/1011}]}
+  {host:p('pc0'),w:416,start:169,gap:30,cls:'pcard',drift:9,factor:1,items:[{src:'assets/img/posters/she.webp',ar:1400/1034},{src:'assets/img/posters/picnic.webp',ar:1350/1080}]},
+  {host:p('pc1'),w:418,start:243,gap:30,cls:'pcard',drift:-12,factor:1.22,items:[{src:'assets/img/posters/saul.webp',ar:1400/1050},{src:'assets/img/posters/pets.webp',ar:1400/906}]},
+  {host:p('pc2'),w:418,start:139,gap:30,cls:'pcard',drift:7,factor:0.8,items:[{src:'assets/img/posters/brooklyn.webp',ar:762/572},{src:'assets/img/posters/herethere.webp',ar:906/1400}]},
+  {host:p('pc3'),w:418,start:243,gap:30,cls:'pcard',drift:-9,factor:1.1,items:[{src:'assets/img/posters/prince.webp',ar:1400/1011},{src:'assets/img/posters/pilgrim.webp',ar:1400/885}]}
 ],pages.posters,{name:'posters',cls:'pcard'});
 const ills=makeColumns([
-  {host:p('ic0'),w:615,start:182,gap:40,cls:'wcard',win:true,drift:9,factor:1,items:[{src:'assets/img/ills/01.webp',ar:1.2965853658536586},{src:'assets/img/ills/02.webp',ar:1.2965853658536586},{src:'assets/img/ills/03.webp',ar:1.2965853658536586},{src:'assets/img/ills/04.webp',ar:1.2965853658536586},{src:'assets/img/ills/05.webp',ar:1.2965853658536586},{src:'assets/img/ills/06.webp',ar:1.2965853658536586},{src:'assets/img/ills/07.webp',ar:1.2965853658536586},{src:'assets/img/ills/08.webp',ar:1.2965853658536586},{src:'assets/img/ills/09.webp',ar:1.2965853658536586},{src:'assets/img/ills/10.webp',ar:1.2965853658536586},{src:'assets/img/ills/11.webp',ar:1.2965853658536586},{src:'assets/img/ills/12.webp',ar:1.2965853658536586}]},
-  {host:p('ic1'),w:615,start:64,gap:40,cls:'wcard',win:true,drift:-12,factor:1.22,items:[{src:'assets/img/ills/13.webp',ar:1.2965853658536586},{src:'assets/img/ills/14.webp',ar:1.2965853658536586},{src:'assets/img/ills/15.webp',ar:1.2965853658536586},{src:'assets/img/ills/16.webp',ar:1.2965853658536586},{src:'assets/img/ills/17.webp',ar:1.2965853658536586},{src:'assets/img/ills/18.webp',ar:1.2965853658536586},{src:'assets/img/ills/19.webp',ar:1.2965853658536586},{src:'assets/img/ills/20.webp',ar:1.2965853658536586},{src:'assets/img/ills/21.webp',ar:1.2965853658536586},{src:'assets/img/ills/22.webp',ar:1.2965853658536586},{src:'assets/img/ills/23.webp',ar:1.2965853658536586},{src:'assets/img/ills/24.webp',ar:1.2965853658536586}]},
-  {host:p('ic2'),w:615,start:256,gap:40,cls:'wcard',win:true,drift:7,factor:0.8,items:[{src:'assets/img/ills/25.webp',ar:1.2965853658536586},{src:'assets/img/ills/26.webp',ar:1.2965853658536586},{src:'assets/img/ills/27.webp',ar:1.2965853658536586},{src:'assets/img/ills/28.webp',ar:1.2965853658536586},{src:'assets/img/ills/29.webp',ar:1.2965853658536586},{src:'assets/img/ills/30.webp',ar:1.2965853658536586},{src:'assets/img/ills/31.webp',ar:1.2965853658536586},{src:'assets/img/ills/32.webp',ar:1.2965853658536586},{src:'assets/img/ills/33.webp',ar:1.2965853658536586},{src:'assets/img/ills/34.webp',ar:1.2965853658536586},{src:'assets/img/ills/35.webp',ar:1.2965853658536586}]}
+  {host:p('ic0'),w:458.4,start:152,gap:30,cls:'wcard',win:true,drift:9,factor:1,items:[{src:'assets/img/ills/01.webp',ar:1.2965853658536586},{src:'assets/img/ills/02.webp',ar:1.2965853658536586},{src:'assets/img/ills/03.webp',ar:1.2965853658536586},{src:'assets/img/ills/04.webp',ar:1.2965853658536586},{src:'assets/img/ills/05.webp',ar:1.2965853658536586},{src:'assets/img/ills/06.webp',ar:1.2965853658536586},{src:'assets/img/ills/07.webp',ar:1.2965853658536586},{src:'assets/img/ills/08.webp',ar:1.2965853658536586},{src:'assets/img/ills/09.webp',ar:1.2965853658536586}]},
+  {host:p('ic1'),w:458.4,start:64,gap:30,cls:'wcard',win:true,drift:-12,factor:1.22,items:[{src:'assets/img/ills/10.webp',ar:1.2965853658536586},{src:'assets/img/ills/11.webp',ar:1.2965853658536586},{src:'assets/img/ills/12.webp',ar:1.2965853658536586},{src:'assets/img/ills/13.webp',ar:1.2965853658536586},{src:'assets/img/ills/14.webp',ar:1.2965853658536586},{src:'assets/img/ills/15.webp',ar:1.2965853658536586},{src:'assets/img/ills/16.webp',ar:1.2965853658536586},{src:'assets/img/ills/17.webp',ar:1.2965853658536586},{src:'assets/img/ills/18.webp',ar:1.2965853658536586}]},
+  {host:p('ic2'),w:458.4,start:207,gap:30,cls:'wcard',win:true,drift:7,factor:0.8,items:[{src:'assets/img/ills/19.webp',ar:1.2965853658536586},{src:'assets/img/ills/20.webp',ar:1.2965853658536586},{src:'assets/img/ills/21.webp',ar:1.2965853658536586},{src:'assets/img/ills/22.webp',ar:1.2965853658536586},{src:'assets/img/ills/23.webp',ar:1.2965853658536586},{src:'assets/img/ills/24.webp',ar:1.2965853658536586},{src:'assets/img/ills/25.webp',ar:1.2965853658536586},{src:'assets/img/ills/26.webp',ar:1.2965853658536586},{src:'assets/img/ills/27.webp',ar:1.2965853658536586}]},
+  {host:p('ic3'),w:458.4,start:152,gap:30,cls:'wcard',win:true,drift:-9,factor:1.1,items:[{src:'assets/img/ills/28.webp',ar:1.2965853658536586},{src:'assets/img/ills/29.webp',ar:1.2965853658536586},{src:'assets/img/ills/30.webp',ar:1.2965853658536586},{src:'assets/img/ills/31.webp',ar:1.2965853658536586},{src:'assets/img/ills/32.webp',ar:1.2965853658536586},{src:'assets/img/ills/33.webp',ar:1.2965853658536586},{src:'assets/img/ills/34.webp',ar:1.2965853658536586},{src:'assets/img/ills/35.webp',ar:1.2965853658536586}]}
 ],pages.ills,{name:'ills',cls:'wcard'});
+
+
+/* ───────────── Idioma ───────────── */
+const ES={
+ junior:'Diseñadora Junior',
+ intro:'Hola! Soy Magalí. Soy Diseñadora Gráfica Junior e Ilustradora Senior.\nAcá podés ver algunos proyectos en los que trabajé:',
+ events:'Eventos',brands:'Marcas',illustrations:'Ilustraciones',
+ d_kpop:'2026 SEPTIEMBRE',d_kuma:'2027 MARZO',
+ aesthetic:'Diseño de logo y flyers hechos para Feria Aesthetic, un showcase mensual de moda situado en Buenos Aires, el cual se propone a realizar una temática nueva en cada edición, a la par de mantener el toque alternativo del evento. Se sigue el compromiso de traer soluciones gráficas innovadoras que capturen estéticas cambiantes sin perder la identidad de la marca.',
+ kpop:'Flyers vívidos y un logo customizado diseñados para capturar la estética energética y divertida de la cultura KPOP y el fandom de baile que la acompaña. Esta identidad visual muestra soluciones gráficas dinámicas y hechas a medida que resuenan con la audiencia del evento e impulsan la presencia de la marca.',
+ kuma:'Flyers y posts de redes sociales vívidos hechos para Feria Kuma, un evento inspirado en la cultura asiática que mezcla elegancia tradicional con un diseño moderno.',
+ totes:'Posts de redes sociales para una marca de accesorios inspirada en estéticas de música, grunge, y estilos retro. Con una paleta de colores fuerte y un diseño audaz, estos visuales marcan una presencia intrépida que captura los tonos nostálgicos y rebeldes de la marca.',
+ run:'Identidad visual desarrollada para Maratona Run Club, una marca que busca redefinir el aprendizaje fitness con un acercamiento disruptivo, inspirado en estéticas ochenteras cósmicas y mezclando elementos de diseño retro-futurísticos para crear una presencia de marca distintiva y dinámica.',
+ cafe:'Posts de redes sociales y cartas-menús (incluyendo ediciones de temporada) para una cafetería en Buenos Aires, mezclando creatividad con cultura culinaria para elevar la experiencia de consumo.',
+ posters:'Un mix de posters que he hecho a lo largo del tiempo, independientes de cualquier proyecto que haya tenido.',
+ ills:'Ilustraciones digitales hechas en su mayoría en Clip Studio Paint, en estilos varios.<br>Click para hacer zoom!'
+};
+const EN={}; let LANG='en';
+try{ if(localStorage.getItem('lang')==='es') LANG='es'; }catch(e){}
+function i18nCapture(){ document.querySelectorAll('[data-i]').forEach(el=>{ const k=el.dataset.i; if(!(k in EN)) EN[k]=el.innerHTML; }); EN.kuma_m='Vibrant and meticulously crafted flyers for Feria Kuma, an Asian-inspired event that blends cultural elegance with modern design.'; ES.kuma_m=ES.kuma; }
+function txt(k){
+  const d=LANG==='es'?ES:EN;
+  if(k in d) return d[k];
+  if(k.slice(-2)==='@m'){ const b=k.slice(0,-2), s=d[b]; if(s==null) return null; return b==='intro'?s.replace(/\n/g,'<br>'):s.replace(/<br>/g,' '); }
+  return null;
+}
+function tr(root){
+  root.querySelectorAll('[data-i]').forEach(el=>{
+    const k=el.dataset.i, v=txt(k), tag=LANG+'|'+k;
+    if(v!=null&&el.dataset.cur!==tag){ el.innerHTML=v; el.dataset.cur=tag; }
+  });
+}
+function fitDesk(){
+  const sts=[...document.querySelectorAll('.stage')], zs=sts.map(s=>s.style.zoom); sts.forEach(s=>s.style.zoom=1);
+  document.querySelectorAll('.stage .about').forEach(p=>{
+    p.style.fontSize=''; p.style.letterSpacing='';
+    if(LANG!=='es') return;
+    const box=p.closest('.title-box'); if(!box) return;
+    const lim=Math.min(box.offsetHeight,130)+(p.dataset.i==='ills'?12:0); let f=24;
+    for(let i=0;i<30&&p.scrollHeight>lim&&f>16;i++){ f-=.5; p.style.fontSize=f+'px'; p.style.letterSpacing=(-.07*f)+'px'; }
+  });
+  const km=document.querySelector('#kmDesc p');
+  if(km){ km.style.fontSize=''; km.style.letterSpacing=''; km.style.whiteSpace=LANG==='es'?'normal':'nowrap';
+    if(LANG==='es'){ let f=47; km.style.fontSize=f+'px'; for(let i=0;i<60&&km.scrollHeight>700&&f>20;i++){ f-=1; km.style.fontSize=f+'px'; km.style.letterSpacing=(-.07*f)+'px'; } } }
+  sts.forEach((s,i)=>s.style.zoom=zs[i]);
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('.lang-t').forEach(t=>t.dataset.l=LANG);
+  tr(document); fitDesk(); mRefit();
+}
+function setLang(l){ if(l===LANG) return; LANG=l; try{ localStorage.setItem('lang',l); }catch(e){} applyLang(); }
+document.addEventListener('click',e=>{ const b=e.target.closest('.lang-t button'); if(b){ e.preventDefault(); e.stopPropagation(); setLang(b.dataset.l); } },true);
+document.addEventListener('pointerdown',e=>{ if(e.target.closest('.lang-t')) e.stopPropagation(); },true);
 
 /* __MOBILE__ */
 /* ═════════════════════ FORMATO CELULAR ═════════════════════
@@ -1231,7 +1325,7 @@ const mFits=[];
 function mHeader(page,st,o){
   o=o||{}; const dy=o.dy||0, sec=pages[page];
   const title=o.title||sec.querySelector('.title-box h1').textContent.trim();
-  const desc=o.desc||(sec.querySelector('.about')||{}).textContent||'';
+  const ab=sec.querySelector('.about'); const desc=o.desc||(ab||{}).textContent||''; if(!o.key&&ab&&ab.dataset.i) o.key=ab.dataset.i+'@m';
   const col=o.color||(sec.querySelector('.bar-wrap .bar')||{style:{}}).style.background||'#d64933';
   const ret=(sec.querySelector('.ret')||{getAttribute:()=>'#home'}).getAttribute('href');
   const g=mh('<div class="m-hd"></div>');
@@ -1239,11 +1333,11 @@ function mHeader(page,st,o){
     '<div class="bar-blur" style="left:-182px;top:'+(25+dy)+'px;width:1258px;height:140px;transform:rotate(1.83deg) skewX(.42deg)"></div>'+
     '<div class="bar-wrap mult" style="left:-182.2px;top:'+(7+dy)+'px;width:1258px;height:176.75px"><div class="bar" style="width:1254px;height:136.64px;background:'+col+'"></div></div>'+
     '<div class="m-title" style="top:'+(21+dy)+'px"><h1>'+title+'</h1></div>'+
-    '<div class="m-desc" style="top:'+(76+dy+(o.dd||0))+'px"><p>'+desc+'</p></div>'+
+    '<div class="m-desc" style="top:'+(76+dy+(o.dd||0))+'px"><p'+(o.key?' data-i="'+o.key+'"':'')+'>'+desc+'</p></div>'+
     '<a class="m-ret" href="'+ret+'" aria-label="Back" style="left:'+(8+(o.rx||0))+'px;top:'+(25+dy)+'px"><img src="assets/ui/return.png" alt=""></a>';
   st.appendChild(g);
   const fit1=()=>{ mFitText(g.querySelector('h1'),56.905,372); mFitDesc(g.querySelector('.m-desc p'),82); };
-  mFits.push(fit1); fit1();
+  mFits.push(fit1); tr(g); fit1();
 }
 function mTextStack(st,word,tops){
   tops=tops||[4,84.6,165.2,245,325.6,406.2,484,564.6,645.2,722,802.6,883.2];
@@ -1359,13 +1453,14 @@ MBUILT.home=()=>{
   hd.innerHTML=
    '<div class="bar-blur" style="left:-68px;top:34px;width:971px;height:125px;transform:rotate(1.83deg) skewX(.42deg)"></div>'+
    '<div class="bar-wrap mult" style="left:-70px;top:16px;width:975px;height:144px;z-index:4"><div class="bar" style="width:969px;height:113.3px"></div></div>'+
-   '<div class="m-title" style="left:0;width:433px;top:21.26px;height:88px;z-index:5"><h1 style="font-size:61.351px;letter-spacing:-2.1281px;text-align:center"><span style="display:block">Magalí Lucente</span><span style="display:block;font-size:35.469px;font-weight:400;letter-spacing:-2.1281px;margin-top:-4px">Junior Designer</span></h1></div>';
+   '<div class="m-title" style="left:0;width:433px;top:21.26px;height:88px;z-index:5"><h1 style="font-size:61.351px;letter-spacing:-2.1281px;text-align:center"><span style="display:block">Magalí Lucente</span><span data-i="junior" style="display:block;font-size:35.469px;font-weight:400;letter-spacing:-2.1281px;margin-top:-4px">Junior Designer</span></h1></div>';
   const eng=mRows('home',st,defs);
   st.insertAdjacentHTML('beforeend','<img class="m-phone" src="assets/ui/phone-m.png" alt="">');
   st.insertAdjacentHTML('beforeend','<div class="m-sel"><i></i></div>');
-  const menu=mh('<div class="m-hero-menu"><b class="l1">Welcome</b><b class="l2">to my portfolio</b><p>Hi, I’m Magalí. I’m a Junior Graphic Designer and Senior Illustrator.<br>Here are some projects I’ve worked on:</p></div>');
-  const L=[['Events','#events'],['Brands','#brands'],['Posters','#posters'],['Illustrations','#illustrations']];
-  L.forEach((l,i)=>{ const a=document.createElement('a'); a.href=l[1]; a.textContent=l[0]; a.style.top=(234+i*48)+'px'; if(i===0) a.className='hot'; menu.appendChild(a); });
+  const menu=mh('<div class="m-hero-menu"><b class="l1">Welcome</b><b class="l2">to my portfolio</b><p data-i="intro@m">Hi, I’m Magalí. I’m a Junior Graphic Designer and Senior Illustrator.<br>Here are some projects I’ve worked on:</p></div>');
+  st.appendChild(mh('<div class="lang-t" data-l="en" style="left:122px;top:332px;width:220px;height:46px"><i></i><button type="button" data-l="en">English</button><button type="button" data-l="es">Español</button></div>'));
+  const L=[['Events','#events','events'],['Brands','#brands','brands'],['Posters','#posters'],['Illustrations','#illustrations','illustrations']];
+  L.forEach((l,i)=>{ const a=document.createElement('a'); a.href=l[1]; a.textContent=l[0]; if(l[2]) a.dataset.i=l[2]; a.style.top=(234+i*48)+'px'; if(i===0) a.className='hot'; menu.appendChild(a); });
   const sel=st.querySelector('.m-sel');
   menu.querySelectorAll('a').forEach((a,i)=>a.addEventListener('pointerenter',()=>{ sel.style.transform='translate('+(-i*2.1)+'px,'+(i*48)+'px)'; menu.querySelectorAll('a').forEach((b,k)=>b.classList.toggle('hot',k===i)); }));
   st.appendChild(menu);
@@ -1445,7 +1540,7 @@ MBUILT.kpop=()=>{
     swayKey(k); return k;
   }});
   const A=[0,1,2,3,4,5,6,7,8].map(mkKey), B=[5,6,7,8,0,1,2,3,4].map(mkKey);
-  const eng=mRows('kpop',st,[{y:-37,x0:-80,gap:0,scale:.598,drift:0,items:A},{y:373,x0:15,gap:0,scale:.598,drift:0,factor:1,items:B}],
+  const eng=mRows('kpop',st,[{y:-37,x0:-80,gap:0,scale:.598,drift:0,z:2,items:A},{y:373,x0:15,gap:0,scale:.598,drift:0,factor:1,z:1,items:B}],
     {pick:t=>{const ph=t.closest('.photo'); return ph&&ph.querySelector('img').getAttribute('src');}});
   mHeader('kpop',st,{});
   return eng;
@@ -1463,7 +1558,7 @@ MBUILT.kuma=()=>{
   }});
   const eng=mRows('kuma',st,[{y:75,x0:-1,gap:0,scale:.7135,drift:0,items:KM.map(mk)}],
     {pick:t=>{const w=t.closest('.km-win'); return w&&w.closest('.km-slot').dataset.src;}});
-  mHeader('kuma',st,{dd:26,title:'Feria KUMA',desc:'Vibrant and meticulously crafted flyers for Feria Kuma, an Asian-inspired event that blends cultural elegance with modern design.'});
+  mHeader('kuma',st,{dd:26,key:'kuma_m',title:'Feria KUMA',desc:'Vibrant and meticulously crafted flyers for Feria Kuma, an Asian-inspired event that blends cultural elegance with modern design.'});
   const nb=mh('<button class="m-arrow" style="left:386px;top:814px" aria-label="Next"><img src="assets/ui/arrow-right-w.png" alt=""></button>');
   st.appendChild(nb); nb.addEventListener('click',()=>eng.step(500));
   return eng;
@@ -1498,7 +1593,7 @@ MBUILT.totes=()=>{
     swayTote(k); return k;
   }});
   const A=Array.from({length:13},(_,i)=>mkT(i)), B=Array.from({length:13},(_,i)=>mkT(13+i));
-  const eng=mRows('totes',st,[{y:-95,x0:-57,gap:25,scale:.622,drift:0,z:2,items:A},{y:310,x0:16,gap:25,scale:.622,drift:0,factor:1,items:B}],
+  const eng=mRows('totes',st,[{y:-95,x0:-57,gap:25,scale:.622,drift:0,z:2,items:A},{y:310,x0:16,gap:25,scale:.622,drift:0,factor:1,z:1,items:B}],
     {pick:t=>{const ph=t.closest('.tph'); return ph&&ph.querySelector('img').getAttribute('src');}});
   mHeader('totes',st,{color:'#2e2d3a'});
   return eng;
@@ -1564,7 +1659,8 @@ mq.addEventListener('change',()=>{ applyM(); fit(); route(); });
 function mFit(){ fit(); }
 
 /* ───────────── Arranque ───────────── */
-fit(); route();
+i18nCapture();
+fit(); route(); applyLang();
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{ mRefit(); fit(); });
 })();
 </script>
